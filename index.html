@@ -3,515 +3,998 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulador de Troca de Casa — Adilson Reis</title>
-<meta name="description" content="Descubra em menos de 3 minutos se está pronto para trocar de casa. Responda a 5 perguntas e receba o seu resultado personalizado.">
+<title>Adilson Reis | Diagnóstico de Venda</title>
+<meta name="description" content="Descubra em 3 minutos o que está a travar a venda da sua casa e quanto tempo vai realmente demorar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<!-- Meta Pixel Code -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','PIXEL_AR_PREENCHER');
-fbq('track','PageView');
+  var PIXEL_ID = '<PIXEL_ID_AQUI>';
+  var PIXEL_ATIVO = PIXEL_ID.indexOf('AQUI') === -1;
+  var CHAVE_UNICA = 'diag_adilsonreis';
+  var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
+
+  function carregarPixel(){
+    if(!PIXEL_ATIVO || window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  function temConsentimento(){
+    try { return localStorage.getItem(CHAVE_CONSENTIMENTO) === 'aceite'; }
+    catch(e){ return false; }
+  }
+  if (temConsentimento()) carregarPixel();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=PIXEL_AR_PREENCHER&ev=PageView&noscript=1"/></noscript>
-<!-- End Meta Pixel Code -->
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --primary:#043c85;
-  --primary-dk:#032d64;
-  --accent:#eaedf0;
-  --bg:#ffffff;
-  --dark:#1e2228;
-  --muted:#6b7280;
-  --border:#e2e8f0;
-  --error:#dc2626;
-  --r:12px;
-  --sh:0 4px 24px rgba(4,60,133,.10);
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+  :root{
+    --azul-escuro:#0B2E4E;
+    --azul-medio:#1E5F8C;
+    --azul-claro:#D8E9F5;
+    --branco:#FFFFFF;
+    --cinza-claro:#F4F7FA;
+    --cinza-texto:#4A5A68;
+    --texto-escuro:#12222F;
+    --erro:#C0392B;
+    --sombra:0 12px 32px rgba(11,46,78,.12);
+    --raio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--texto-escuro);
+    background:var(--branco);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px;}
 
-/* HERO */
-#hero{
-  min-height:100dvh;
-  background:linear-gradient(155deg,#043c85 0%,#021d42 100%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:60px 24px 80px;
-  position:relative;overflow:hidden;
-}
-#hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);
-  background-size:28px 28px;pointer-events:none;
-}
-.hero-inner{max-width:600px;width:100%;text-align:center;position:relative;z-index:1}
-.hero-logo{height:38px;width:auto;max-width:200px;margin:0 auto 52px;display:block;object-fit:contain;filter:brightness(0) invert(1)}
-.hero-eyebrow{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:18px}
-.hero-title{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,42px);font-weight:700;color:#fff;line-height:1.22;margin-bottom:22px;letter-spacing:-.5px}
-.hero-title em{font-style:italic;color:#b8d2ff}
-.hero-sub{font-size:clamp(15px,2vw,17px);color:rgba(255,255,255,.72);max-width:490px;margin:0 auto 40px;font-weight:300;line-height:1.75}
-.hero-cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--primary);font-family:'Inter',sans-serif;font-size:16px;font-weight:700;padding:17px 38px;border-radius:50px;border:none;cursor:pointer;transition:all .25s ease;box-shadow:0 8px 32px rgba(0,0,0,.22);text-decoration:none;letter-spacing:.3px}
-.hero-cta:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.26)}
-.hero-cta svg{width:18px;height:18px;flex-shrink:0}
-.hero-badges{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:44px;gap:0;row-gap:10px}
-.hero-badge{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.55);font-weight:400;padding:0 18px}
-.hero-badge:not(:last-child){border-right:1px solid rgba(255,255,255,.18)}
-.hero-badge svg{width:14px;height:14px}
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:var(--cinza-claro);
+    overflow:hidden;
+    padding:28px 0 40px;
+  }
+  .hero::before,.hero::after{
+    content:'';position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;
+  }
+  .hero::before{width:340px;height:340px;background:var(--azul-claro);top:-120px;right:-80px;}
+  .hero::after{width:280px;height:280px;background:var(--azul-medio);opacity:.15;bottom:-100px;left:-60px;}
+  .hero-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1fr;gap:20px;
+  }
+  .hero-logo{font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:var(--azul-escuro);padding-top:8px;}
+  .hero-media{order:-1;position:relative;border-radius:var(--raio);overflow:hidden;
+    aspect-ratio:16/10;max-height:34svh;background:linear-gradient(135deg,var(--azul-medio),var(--azul-escuro));
+    box-shadow:var(--sombra);
+  }
+  .hero-media img{width:100%;height:100%;object-fit:cover;}
+  .hero-stat{
+    position:absolute;left:10px;right:10px;bottom:10px;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(6px);
+    border-radius:14px;padding:12px 14px;
+    display:flex;align-items:center;gap:10px;
+    box-shadow:0 6px 18px rgba(11,46,78,.18);
+  }
+  .hero-stat strong{font-family:'Fraunces',serif;font-size:22px;color:var(--azul-escuro);line-height:1;}
+  .hero-stat span{font-size:12.5px;color:var(--cinza-texto);}
+  .hero-text h1{
+    font-size:clamp(27px,7.4vw,52px);line-height:1.1;letter-spacing:-.026em;
+    text-wrap:balance;color:var(--texto-escuro);
+  }
+  .hero-text h1 em{
+    display:block;font-style:italic;color:var(--azul-medio);font-size:.7em;margin-top:6px;
+  }
+  .hero-text p{margin-top:14px;font-size:16px;color:var(--cinza-texto);max-width:52ch;}
+  .selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .selo{
+    font-size:12.5px;font-weight:500;color:var(--azul-escuro);
+    background:var(--azul-claro);padding:6px 12px;border-radius:999px;
+  }
+  .btn-cta{
+    margin-top:20px;width:100%;background:var(--azul-escuro);color:#fff;
+    font-size:16.5px;font-weight:600;padding:16px 20px;border-radius:14px;
+    box-shadow:0 10px 24px rgba(11,46,78,.28);transition:transform .15s ease;
+  }
+  .btn-cta:active{transform:scale(.98);}
 
-/* QUIZ */
-#quiz{display:none;min-height:100dvh;background:var(--accent);flex-direction:column}
-#quiz.visible{display:flex}
-.qhdr{background:var(--primary);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.qhdr-logo{height:26px;width:auto;max-width:140px;filter:brightness(0) invert(1);object-fit:contain}
-.qhdr-step{font-size:12px;color:rgba(255,255,255,.65);font-weight:500;letter-spacing:.4px}
-.qprog-wrap{background:var(--primary-dk);height:4px}
-.qprog-bar{height:4px;background:linear-gradient(90deg,#5ba3ff,#b8d5ff);border-radius:0 2px 2px 0;transition:width .45s cubic-bezier(.4,0,.2,1)}
-.qbody{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 120px}
-.qcard{background:var(--bg);border-radius:var(--r);box-shadow:var(--sh);padding:32px 28px;max-width:540px;width:100%}
-.qcard h2{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);font-weight:700;color:var(--dark);margin-bottom:5px;line-height:1.3}
-.qcard .qsub{font-size:14px;color:var(--muted);margin-bottom:26px;line-height:1.6}
-.slbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;display:block}
-.slbl:first-child{margin-top:0}
-.cgrid{display:grid;gap:10px;margin-bottom:6px}
-.cgrid.c2{grid-template-columns:repeat(2,1fr)}
-.cgrid.c4{grid-template-columns:repeat(4,1fr)}
-.cgrid.c1{grid-template-columns:1fr}
-@media(max-width:420px){.cgrid.c4{grid-template-columns:repeat(2,1fr)}}
-.cbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px 10px;border:2px solid var(--border);border-radius:10px;background:var(--bg);cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--dark);text-align:center;line-height:1.3;min-height:60px}
-.cbtn:hover{border-color:var(--primary);background:#f0f5ff}
-.cbtn.sel{border-color:var(--primary);background:#eef4ff;color:var(--primary);font-weight:700}
-.cerr{font-size:12px;color:var(--error);margin-top:3px;display:none}
-.cerr.vis{display:block}
-.fg{margin-bottom:18px}
-.fg label{display:block;font-size:13px;font-weight:600;color:var(--dark);margin-bottom:7px}
-.fg select,.fg input{width:100%;padding:13px 16px;border:2px solid var(--border);border-radius:10px;font-family:'Inter',sans-serif;font-size:15px;color:var(--dark);background:var(--bg);appearance:none;transition:border-color .2s;outline:none}
-.fg select:focus,.fg input:focus{border-color:var(--primary)}
-.fg.err select,.fg.err input{border-color:var(--error)}
-.fg .ferr{font-size:12px;color:var(--error);margin-top:4px;display:none}
-.fg.err .ferr{display:block}
-.hidden{display:none!important}
+  @media(min-width:900px){
+    .hero{padding:64px 0 80px;}
+    .hero-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+    .hero-media{order:0;aspect-ratio:4/3;max-height:none;}
+    .hero-stat{left:auto;right:auto;bottom:28px;position:absolute;
+      left:-34px;bottom:32px;width:220px;}
+    .hero-text{order:-1;}
+    .btn-cta{width:auto;padding:16px 34px;}
+  }
+  @media(max-height:700px){
+    .hero-media{max-height:26svh;}
+  }
 
-/* FOOTER NAV */
-.qftr{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:20;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
-.btn-back{display:flex;align-items:center;gap:6px;background:none;border:2px solid var(--border);border-radius:50px;padding:11px 20px;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
-.btn-back:hover{border-color:var(--primary);color:var(--primary)}
-.btn-back.inv{visibility:hidden;pointer-events:none}
-.btn-nxt{flex:1;max-width:250px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:#fff;border:none;border-radius:50px;padding:14px 28px;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(4,60,133,.28)}
-.btn-nxt:hover:not(:disabled){background:var(--primary-dk);transform:translateY(-1px);box-shadow:0 6px 22px rgba(4,60,133,.32)}
-.btn-nxt:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.btn-nxt svg{width:18px;height:18px;flex-shrink:0}
-.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;display:none;flex-shrink:0}
-@keyframes rot{to{transform:rotate(360deg)}}
-.step{display:none}
-.step.act{display:block}
-.privacy{font-size:12px;color:var(--muted);line-height:1.55;margin-top:-6px}
-.privacy a{color:var(--primary);text-decoration:none}
-@media(max-width:480px){.qcard{padding:22px 16px}.btn-nxt{font-size:14px}}
+  /* ===== QUIZ ===== */
+  .quiz-wrap{display:none;background:var(--cinza-claro);min-height:100svh;padding:24px 0 80px;}
+  .quiz-wrap.ativo{display:block;}
+  .quiz-card{
+    background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);
+    padding:24px 20px 28px;max-width:640px;margin:0 auto;
+  }
+  .progress-track{height:6px;background:var(--azul-claro);border-radius:999px;overflow:hidden;margin-bottom:8px;}
+  .progress-bar{height:100%;background:var(--azul-medio);width:20%;transition:width .35s ease;}
+  .progress-label{font-size:12.5px;color:var(--cinza-texto);margin-bottom:20px;font-weight:500;}
+  .passo{display:none;}
+  .passo.ativo{display:block;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .passo h2{font-size:21px;margin-bottom:4px;color:var(--azul-escuro);}
+  .passo .sub{font-size:13.5px;color:var(--cinza-texto);margin-bottom:20px;}
+  .campo{margin-bottom:20px;}
+  .campo label.rotulo{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:var(--texto-escuro);}
+  .grelha{display:grid;gap:10px;}
+  .grelha.col2{grid-template-columns:1fr 1fr;}
+  .grelha.col4{grid-template-columns:repeat(2,1fr);}
+  @media(min-width:480px){.grelha.col4{grid-template-columns:repeat(4,1fr);}}
+  .opcao{
+    border:1.5px solid #DCE4EC;border-radius:12px;padding:12px 10px;text-align:center;
+    font-size:14px;font-weight:500;background:#fff;transition:.15s;color:var(--texto-escuro);
+  }
+  .opcao.selecionada{border-color:var(--azul-medio);background:var(--azul-claro);color:var(--azul-escuro);}
+  .opcao-lista{display:flex;flex-direction:column;gap:8px;}
+  .opcao-lista .opcao{text-align:left;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    border:1.5px solid #DCE4EC;border-radius:999px;padding:9px 14px;font-size:13.5px;
+    background:#fff;font-weight:500;color:var(--texto-escuro);
+  }
+  .chip.selecionada{border-color:var(--azul-medio);background:var(--azul-claro);color:var(--azul-escuro);}
+  input[type=text],input[type=number],input[type=email],input[type=tel],select{
+    width:100%;padding:13px 14px;border:1.5px solid #DCE4EC;border-radius:12px;
+    font-size:15px;font-family:inherit;background:#fff;color:var(--texto-escuro);
+  }
+  input:focus,select:focus{outline:none;border-color:var(--azul-medio);}
+  .campo.erro input,.campo.erro select,.campo.erro .grelha{
+    border-color:var(--erro);
+  }
+  .campo.erro .opcao{border-color:var(--erro);background:#FCEBEA;}
+  .msg-erro{display:none;color:var(--erro);font-size:12.5px;margin-top:6px;font-weight:500;}
+  .campo.erro .msg-erro{display:block;}
+  .escondido{display:none !important;}
+  .check-linha{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--cinza-texto);}
+  .check-linha input{width:auto;margin-top:3px;}
+  .check-linha a{color:var(--azul-medio);}
+  .nav-botoes{display:flex;gap:10px;margin-top:8px;}
+  .btn-voltar{
+    flex:0 0 auto;background:#fff;border:1.5px solid #DCE4EC;color:var(--texto-escuro);
+    padding:14px 18px;border-radius:12px;font-weight:600;font-size:14.5px;
+  }
+  .btn-continuar{
+    flex:1;background:var(--azul-escuro);color:#fff;padding:14px 18px;border-radius:12px;
+    font-weight:600;font-size:15px;
+  }
+  .btn-continuar:disabled{opacity:.6;}
+
+  /* ===== BANNER COOKIES ===== */
+  .cookie-banner{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--azul-escuro);color:#fff;
+    padding:16px;box-shadow:0 -8px 24px rgba(0,0,0,.2);display:none;
+  }
+  .cookie-banner.mostrar{display:block;}
+  .cookie-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;}
+  .cookie-inner p{font-size:13px;max-width:60ch;color:#E3ECF3;}
+  .cookie-botoes{display:flex;gap:10px;flex-shrink:0;}
+  .cookie-botoes button{padding:10px 18px;border-radius:10px;font-size:13.5px;font-weight:600;}
+  .btn-recusar{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);}
+  .btn-aceitar{background:var(--azul-medio);color:#fff;}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
 </style>
 </head>
 <body>
 
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="hero-inner">
-    <img src="data:image/png;base64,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" alt="Adilson Reis — Agente Imobiliário" class="hero-logo">
-    <span class="hero-eyebrow">Simulador de Troca de Casa</span>
-    <h1 class="hero-title">A sua próxima casa já existe.<br><em>Falta perceber se está pronto para avançar.</em></h1>
-    <p class="hero-sub">Responda a 5 perguntas e descubra, em menos de 3 minutos, se a troca de casa é viável para si — e o que precisa de fazer para avançar.</p>
-    <button class="hero-cta" onclick="iniciar()" aria-label="Iniciar simulação">
-      Iniciar Simulação
-      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-    </button>
-    <div class="hero-badges">
-      <div class="hero-badge"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>Menos de 3 minutos</div>
-      <div class="hero-badge"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>Sem compromisso</div>
-      <div class="hero-badge"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>Resultado imediato</div>
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="hero-logo">Adilson Reis</div>
+      <h1>A sua casa está pronta para ir a mercado?
+        <em>Ou vai ficar meses à espera?</em>
+      </h1>
+      <p>Duas casas iguais, na mesma rua: uma vende em 6 semanas, a outra fica 8 meses. A diferença raramente é o imóvel — é um documento em falta ou um preço mal ancorado. Descubra onde está a sua.</p>
+      <div class="selos">
+        <span class="selo">3 minutos</span>
+        <span class="selo">Sem compromisso</span>
+        <span class="selo">Resultado imediato</span>
+      </div>
+      <button class="btn-cta" id="btnComecar">Começar o diagnóstico →</button>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=85" alt="Casa moderna pronta para venda">
+      <div class="hero-stat">
+        <strong>7/10</strong>
+        <span>vendedores anunciam sem ter os documentos obrigatórios prontos</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ── QUIZ ── -->
-<section id="quiz">
-  <div class="qhdr">
-    <img src="data:image/png;base64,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" alt="Adilson Reis" class="qhdr-logo" aria-hidden="true">
-    <span class="qhdr-step" id="stepLbl">Passo 1 de 5</span>
-  </div>
-  <div class="qprog-wrap"><div class="qprog-bar" id="prog" style="width:20%"></div></div>
+<!-- ===== QUIZ ===== -->
+<section class="quiz-wrap" id="quizWrap">
+  <div class="container">
+    <div class="quiz-card">
+      <div class="progress-track"><div class="progress-bar" id="barraProgresso"></div></div>
+      <div class="progress-label" id="rotuloProgresso" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="5">Passo 1 de 5</div>
 
-  <div class="qbody">
-    <div class="qcard">
+      <!-- PASSO 1 -->
+      <div class="passo ativo" data-passo="1">
+        <h2>Comecemos pelo imóvel</h2>
+        <p class="sub">Assim já sei do que estamos a falar.</p>
 
-      <!-- PASSO 1 — O que procura? -->
-      <div class="step act" id="s1">
-        <h2>O que procura?</h2>
-        <p class="qsub">Diga-nos o que tem em mente para a próxima casa.</p>
-        <span class="slbl">Tipo de imóvel</span>
-        <div class="cgrid c2">
-          <button class="cbtn" data-g="tipo_procura" data-v="Apartamento" onclick="sel(this,'tipo_procura')" type="button">🏢 Apartamento</button>
-          <button class="cbtn" data-g="tipo_procura" data-v="Moradia" onclick="sel(this,'tipo_procura')" type="button">🏡 Moradia</button>
+        <div class="campo" data-campo="tipo">
+          <label class="rotulo" id="lbl-tipo">Tipo de imóvel</label>
+          <div class="grelha col2" role="group" aria-labelledby="lbl-tipo">
+            <button type="button" class="opcao" data-valor="Apartamento">Apartamento</button>
+            <button type="button" class="opcao" data-valor="Moradia">Moradia</button>
+            <button type="button" class="opcao" data-valor="Terreno">Terreno</button>
+            <button type="button" class="opcao" data-valor="Outro">Outro</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="cerr" id="e-tipo_procura">Por favor selecione o tipo de imóvel.</span>
-        <span class="slbl">Tipologia</span>
-        <div class="cgrid c4">
-          <button class="cbtn" data-g="tipologia_procura" data-v="T1" onclick="sel(this,'tipologia_procura')" type="button">T1</button>
-          <button class="cbtn" data-g="tipologia_procura" data-v="T2" onclick="sel(this,'tipologia_procura')" type="button">T2</button>
-          <button class="cbtn" data-g="tipologia_procura" data-v="T3" onclick="sel(this,'tipologia_procura')" type="button">T3</button>
-          <button class="cbtn" data-g="tipologia_procura" data-v="T4+" onclick="sel(this,'tipologia_procura')" type="button">T4+</button>
+
+        <div class="campo" data-campo="tipologia" id="wrapTipologia">
+          <label class="rotulo" id="lbl-tipologia">Tipologia</label>
+          <div class="grelha col4" role="group" aria-labelledby="lbl-tipologia">
+            <button type="button" class="opcao" data-valor="T0/T1">T0/T1</button>
+            <button type="button" class="opcao" data-valor="T2">T2</button>
+            <button type="button" class="opcao" data-valor="T3">T3</button>
+            <button type="button" class="opcao" data-valor="T4+">T4+</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="cerr" id="e-tipologia_procura">Por favor selecione a tipologia.</span>
-        <span class="slbl">Localização pretendida</span>
-        <div class="fg" id="fg-loc">
-          <input type="text" id="inp-loc" placeholder="Ex: Lisboa, Porto, Sintra…" oninput="A.localizacao=this.value" aria-label="Localização pretendida" autocomplete="off">
-          <span class="ferr">Por favor indique a localização pretendida.</span>
+
+        <div class="campo" data-campo="area">
+          <label class="rotulo" for="inpArea">Área aproximada (m²)</label>
+          <input type="number" id="inpArea" min="10" max="5000" placeholder="ex: 110">
+          <div class="msg-erro">Indique um valor entre 10 e 5000 m².</div>
+        </div>
+
+        <div class="campo" data-campo="localizacao">
+          <label class="rotulo" for="inpLocal">Localização (concelho e freguesia)</label>
+          <input type="text" id="inpLocal" placeholder="ex: Cascais, Estoril">
+          <div class="msg-erro">Indique a localização.</div>
+        </div>
+
+        <div class="campo" data-campo="ano">
+          <label class="rotulo" for="selAno">Ano de construção</label>
+          <select id="selAno">
+            <option value="">Escolha...</option>
+            <option value="Antes de 1980">Antes de 1980</option>
+            <option value="1980-2000">1980–2000</option>
+            <option value="2001-2015">2001–2015</option>
+            <option value="Depois de 2015">Depois de 2015</option>
+            <option value="Não sei ao certo">Não sei ao certo</option>
+          </select>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="nav-botoes">
+          <button type="button" class="btn-continuar" data-avancar>Continuar</button>
         </div>
       </div>
 
-      <!-- PASSO 2 — O que precisa de vender? -->
-      <div class="step" id="s2">
-        <h2>O que precisa de vender?</h2>
-        <p class="qsub">Conte-nos sobre o imóvel atual — ou se não precisa de vender.</p>
-        <span class="slbl">Tipo de imóvel a vender</span>
-        <div class="cgrid c2">
-          <button class="cbtn" data-g="tipo_vender" data-v="Apartamento" onclick="sel(this,'tipo_vender');tvToggle()" type="button">Apartamento</button>
-          <button class="cbtn" data-g="tipo_vender" data-v="Moradia" onclick="sel(this,'tipo_vender');tvToggle()" type="button">Moradia</button>
-          <button class="cbtn" data-g="tipo_vender" data-v="Terreno" onclick="sel(this,'tipo_vender');tvToggle()" type="button">Terreno</button>
-          <button class="cbtn" data-g="tipo_vender" data-v="Não preciso de vender" onclick="sel(this,'tipo_vender');tvToggle()" type="button">Não preciso de vender</button>
+      <!-- PASSO 2 -->
+      <div class="passo" data-passo="2">
+        <h2>Quem é o dono e o que já tem em mãos</h2>
+        <p class="sub">É aqui que costumam estar os travões da venda.</p>
+
+        <div class="campo" data-campo="proprietario">
+          <label class="rotulo" id="lbl-prop">Proprietário</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-prop">
+            <button type="button" class="opcao" data-valor="Só eu">Só eu</button>
+            <button type="button" class="opcao" data-valor="Eu e o meu cônjuge">Eu e o meu cônjuge</button>
+            <button type="button" class="opcao" data-valor="É uma herança ou partilha">É uma herança ou partilha</button>
+            <button type="button" class="opcao" data-valor="Vários proprietários">Vários proprietários</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="cerr" id="e-tipo_vender">Por favor selecione uma opção.</span>
-        <div id="tv-extra">
-          <span class="slbl" id="tv-tipologia-lbl">Tipologia atual</span>
-          <div class="cgrid c4" id="tv-tipologia-grid">
-            <button class="cbtn" data-g="tipologia_vender" data-v="T1" onclick="sel(this,'tipologia_vender')" type="button">T1</button>
-            <button class="cbtn" data-g="tipologia_vender" data-v="T2" onclick="sel(this,'tipologia_vender')" type="button">T2</button>
-            <button class="cbtn" data-g="tipologia_vender" data-v="T3" onclick="sel(this,'tipologia_vender')" type="button">T3</button>
-            <button class="cbtn" data-g="tipologia_vender" data-v="T4+" onclick="sel(this,'tipologia_vender')" type="button">T4+</button>
+
+        <div class="campo escondido" data-campo="acordo" id="wrapAcordo">
+          <label class="rotulo" id="lbl-acordo">Estão todos de acordo em vender?</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-acordo">
+            <button type="button" class="opcao" data-valor="Sim, está tudo acordado">Sim, está tudo acordado</button>
+            <button type="button" class="opcao" data-valor="Ainda não há acordo entre todos">Ainda não há acordo entre todos</button>
+            <button type="button" class="opcao" data-valor="Não sei / ainda não falámos">Não sei / ainda não falámos</button>
           </div>
-          <span class="cerr" id="e-tipologia_vender">Por favor selecione a tipologia.</span>
-          <div class="fg" id="fg-estado">
-            <label for="sel-estado">Estado do imóvel</label>
-            <select id="sel-estado" onchange="A.estado_imovel=this.value" aria-label="Estado do imóvel">
-              <option value="">Selecione…</option>
-              <option value="Novo ou recuperado">Novo / recuperado</option>
-              <option value="Usado em bom estado">Usado em bom estado</option>
-              <option value="Precisa de obras">Precisa de obras</option>
-            </select>
-            <span class="ferr">Por favor selecione o estado do imóvel.</span>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="campo" data-campo="documentos">
+          <label class="rotulo" id="lbl-docs">Que documentos já tem?</label>
+          <div class="chips" role="group" aria-labelledby="lbl-docs">
+            <button type="button" class="chip" data-valor="Caderneta predial">Caderneta predial</button>
+            <button type="button" class="chip" data-valor="Certidão permanente do registo">Certidão permanente do registo</button>
+            <button type="button" class="chip" data-valor="Licença de utilização">Licença de utilização</button>
+            <button type="button" class="chip" data-valor="Certificado energético">Certificado energético</button>
+            <button type="button" class="chip" data-valor="Nenhum destes / não sei" data-exclusiva="1">Nenhum destes / não sei</button>
           </div>
-          <div class="fg" id="fg-zona">
-            <label for="inp-zona">Zona do imóvel atual</label>
-            <input type="text" id="inp-zona" placeholder="Ex: Almada, Braga…" oninput="A.zona_atual=this.value" aria-label="Zona do imóvel atual" autocomplete="off">
-            <span class="ferr">Por favor indique a zona.</span>
+          <div class="msg-erro">Escolha pelo menos uma opção.</div>
+        </div>
+
+        <div class="campo" data-campo="encargos">
+          <label class="rotulo" id="lbl-enc">Encargos sobre o imóvel</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-enc">
+            <button type="button" class="opcao" data-valor="Não, está livre">Não, está livre</button>
+            <button type="button" class="opcao" data-valor="Hipoteca — tenho crédito">Hipoteca — tenho crédito</button>
+            <button type="button" class="opcao" data-valor="Penhora ou processo judicial">Penhora ou processo judicial</button>
+            <button type="button" class="opcao" data-valor="Usufruto">Usufruto</button>
+            <button type="button" class="opcao" data-valor="Não sei">Não sei</button>
           </div>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="nav-botoes">
+          <button type="button" class="btn-voltar" data-voltar>Voltar</button>
+          <button type="button" class="btn-continuar" data-avancar>Continuar</button>
         </div>
       </div>
 
-      <!-- PASSO 3 — Margem de manobra -->
-      <div class="step" id="s3">
-        <h2>A sua margem de manobra</h2>
-        <p class="qsub">Algumas questões financeiras para perceber o que é possível fazer.</p>
-        <span class="slbl">Tem crédito habitação ativo?</span>
-        <div class="cgrid c2">
-          <button class="cbtn" data-g="credito_ativo" data-v="Sim" onclick="sel(this,'credito_ativo');crToggle()" type="button">Sim</button>
-          <button class="cbtn" data-g="credito_ativo" data-v="Não" onclick="sel(this,'credito_ativo');crToggle()" type="button">Não — imóvel pago</button>
+      <!-- PASSO 3 -->
+      <div class="passo" data-passo="3">
+        <h2>O preço — e de onde vem esse número</h2>
+        <p class="sub">A resposta mais reveladora de todo o diagnóstico.</p>
+
+        <div class="campo" data-campo="valor">
+          <label class="rotulo" for="selValor">Valor pretendido</label>
+          <select id="selValor">
+            <option value="">Escolha...</option>
+            <option>Até 150.000 €</option>
+            <option>150–250k</option>
+            <option>250–400k</option>
+            <option>400–600k</option>
+            <option>Mais de 600.000 €</option>
+            <option value="Ainda não defini">Ainda não defini</option>
+          </select>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="cerr" id="e-credito_ativo">Por favor selecione uma opção.</span>
-        <div id="cr-divida" class="hidden">
-          <div class="fg" id="fg-divida">
-            <label for="sel-divida">Capital em dívida (estimativa)</label>
-            <select id="sel-divida" onchange="A.capital_divida=this.value" aria-label="Capital em dívida">
-              <option value="">Selecione…</option>
-              <option value="Menos de 50 000 €">Menos de 50 000 €</option>
-              <option value="50 000 – 100 000 €">50 000 – 100 000 €</option>
-              <option value="100 000 – 200 000 €">100 000 – 200 000 €</option>
-              <option value="Mais de 200 000 €">Mais de 200 000 €</option>
-            </select>
-            <span class="ferr">Por favor indique o capital em dívida.</span>
+
+        <div class="campo" data-campo="origemValor">
+          <label class="rotulo" id="lbl-origem">Como chegou a esse valor?</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-origem">
+            <button type="button" class="opcao" data-valor="Fiz uma avaliação profissional">Fiz uma avaliação profissional</button>
+            <button type="button" class="opcao" data-valor="Vi anúncios de casas parecidas">Vi anúncios de casas parecidas</button>
+            <button type="button" class="opcao" data-valor="É o valor de que preciso para os meus planos">É o valor de que preciso para os meus planos</button>
+            <button type="button" class="opcao" data-valor="Sinceramente, não faço ideia">Sinceramente, não faço ideia</button>
           </div>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="slbl">Capitais próprios disponíveis</span>
-        <div class="cgrid c2">
-          <button class="cbtn" data-g="capitais_proprios" data-v="Nenhum" onclick="sel(this,'capitais_proprios')" type="button">Nenhum</button>
-          <button class="cbtn" data-g="capitais_proprios" data-v="Até 20 000 €" onclick="sel(this,'capitais_proprios')" type="button">Até 20 000 €</button>
-          <button class="cbtn" data-g="capitais_proprios" data-v="20 000 – 60 000 €" onclick="sel(this,'capitais_proprios')" type="button">20 000 – 60 000 €</button>
-          <button class="cbtn" data-g="capitais_proprios" data-v="Mais de 60 000 €" onclick="sel(this,'capitais_proprios')" type="button">Mais de 60 000 €</button>
+
+        <div class="campo" data-campo="capitalDivida">
+          <label class="rotulo" for="selCapital">Capital em dívida</label>
+          <select id="selCapital">
+            <option value="">Escolha...</option>
+            <option value="Não tenho crédito — está pago">Não tenho crédito — está pago</option>
+            <option>Menos de 50k</option>
+            <option>50–100k</option>
+            <option>100–200k</option>
+            <option>Mais de 200k</option>
+            <option>Não sei</option>
+          </select>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="cerr" id="e-capitais_proprios">Por favor selecione os capitais próprios.</span>
+
+        <div class="campo" data-campo="margem">
+          <label class="rotulo" id="lbl-margem">Margem de negociação</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-margem">
+            <button type="button" class="opcao" data-valor="Sim, tenho alguma margem">Sim, tenho alguma margem</button>
+            <button type="button" class="opcao" data-valor="Pouca — só para fechar negócio">Pouca — só para fechar negócio</button>
+            <button type="button" class="opcao" data-valor="Nenhuma, é este valor">Nenhuma, é este valor</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="nav-botoes">
+          <button type="button" class="btn-voltar" data-voltar>Voltar</button>
+          <button type="button" class="btn-continuar" data-avancar>Continuar</button>
+        </div>
       </div>
 
-      <!-- PASSO 4 — Prazo e Motivo -->
-      <div class="step" id="s4">
-        <h2>Em quanto tempo quer concretizar?</h2>
-        <p class="qsub">O prazo e a motivação ajudam-nos a definir a melhor estratégia.</p>
-        <span class="slbl">Prazo pretendido</span>
-        <div class="cgrid c2">
-          <button class="cbtn" data-g="prazo" data-v="O mais rápido possível" onclick="sel(this,'prazo')" type="button">O mais rápido possível</button>
-          <button class="cbtn" data-g="prazo" data-v="Menos de 3 meses" onclick="sel(this,'prazo')" type="button">Menos de 3 meses</button>
-          <button class="cbtn" data-g="prazo" data-v="3 a 6 meses" onclick="sel(this,'prazo')" type="button">3 a 6 meses</button>
-          <button class="cbtn" data-g="prazo" data-v="Mais de 6 meses" onclick="sel(this,'prazo')" type="button">Mais de 6 meses</button>
+      <!-- PASSO 4 -->
+      <div class="passo" data-passo="4">
+        <h2>O seu contexto</h2>
+        <p class="sub">Para perceber a urgência real.</p>
+
+        <div class="campo" data-campo="motivo">
+          <label class="rotulo" for="selMotivo">Motivo da venda</label>
+          <select id="selMotivo">
+            <option value="">Escolha...</option>
+            <option>Vou mudar de casa</option>
+            <option>Recebi uma herança</option>
+            <option>Quero rentabilizar o investimento</option>
+            <option value="Mudança de vida (trabalho, separação, família)">Mudança de vida (trabalho, separação, família)</option>
+            <option>Vou emigrar</option>
+            <option>Outro</option>
+          </select>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="cerr" id="e-prazo">Por favor selecione o prazo.</span>
-        <span class="slbl">Motivo principal</span>
-        <div class="cgrid c1">
-          <button class="cbtn" data-g="motivo" data-v="Família / mais espaço" onclick="sel(this,'motivo')" type="button" style="flex-direction:row;justify-content:flex-start;padding:13px 16px;min-height:auto">Família / mais espaço</button>
-          <button class="cbtn" data-g="motivo" data-v="Mudança de zona" onclick="sel(this,'motivo')" type="button" style="flex-direction:row;justify-content:flex-start;padding:13px 16px;min-height:auto">Mudança de zona</button>
-          <button class="cbtn" data-g="motivo" data-v="Upgrade de qualidade de vida" onclick="sel(this,'motivo')" type="button" style="flex-direction:row;justify-content:flex-start;padding:13px 16px;min-height:auto">Upgrade de qualidade de vida</button>
-          <button class="cbtn" data-g="motivo" data-v="Razões financeiras" onclick="sel(this,'motivo')" type="button" style="flex-direction:row;justify-content:flex-start;padding:13px 16px;min-height:auto">Razões financeiras</button>
-          <button class="cbtn" data-g="motivo" data-v="Outro" onclick="sel(this,'motivo')" type="button" style="flex-direction:row;justify-content:flex-start;padding:13px 16px;min-height:auto">Outro</button>
+
+        <div class="campo" data-campo="prazo">
+          <label class="rotulo" id="lbl-prazo">Prazo desejado</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-prazo">
+            <button type="button" class="opcao" data-valor="O mais rápido possível">O mais rápido possível</button>
+            <button type="button" class="opcao" data-valor="Até 3 meses">Até 3 meses</button>
+            <button type="button" class="opcao" data-valor="3 a 6 meses">3 a 6 meses</button>
+            <button type="button" class="opcao" data-valor="Mais de 6 meses">Mais de 6 meses</button>
+            <button type="button" class="opcao" data-valor="Estou só a explorar a ideia">Estou só a explorar a ideia</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
         </div>
-        <span class="cerr" id="e-motivo">Por favor selecione o motivo.</span>
+
+        <div class="campo" data-campo="ocupacao">
+          <label class="rotulo" id="lbl-ocup">Ocupação atual</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-ocup">
+            <button type="button" class="opcao" data-valor="Vivo lá">Vivo lá</button>
+            <button type="button" class="opcao" data-valor="Está vazio">Está vazio</button>
+            <button type="button" class="opcao" data-valor="Está arrendado a inquilinos">Está arrendado a inquilinos</button>
+            <button type="button" class="opcao" data-valor="Uso ocasional">Uso ocasional</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="campo" data-campo="jaVenda">
+          <label class="rotulo" id="lbl-javenda">Já está à venda?</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-javenda">
+            <button type="button" class="opcao" data-valor="Não, ainda não">Não, ainda não</button>
+            <button type="button" class="opcao" data-valor="Sim, com agência em exclusivo">Sim, com agência em exclusivo</button>
+            <button type="button" class="opcao" data-valor="Sim, com agência sem exclusivo">Sim, com agência sem exclusivo</button>
+            <button type="button" class="opcao" data-valor="Sim, por minha conta">Sim, por minha conta</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="campo escondido" data-campo="tempoMercado" id="wrapTempoMercado">
+          <label class="rotulo" for="selTempoMercado">Há quanto tempo está no mercado?</label>
+          <select id="selTempoMercado">
+            <option value="">Escolha...</option>
+            <option value="<1 mês">Menos de 1 mês</option>
+            <option value="1-3 meses">1 a 3 meses</option>
+            <option value="3-6 meses">3 a 6 meses</option>
+            <option value="Mais de 6 meses">Mais de 6 meses</option>
+          </select>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="nav-botoes">
+          <button type="button" class="btn-voltar" data-voltar>Voltar</button>
+          <button type="button" class="btn-continuar" data-avancar>Continuar</button>
+        </div>
       </div>
 
-      <!-- PASSO 5 — Contacto -->
-      <div class="step" id="s5">
-        <h2>Estamos quase lá!</h2>
-        <p class="qsub">Deixe os seus dados para receber o resultado e entrarmos em contacto consigo.</p>
-        <div class="fg" id="fg-nome">
-          <label for="inp-nome">Nome completo</label>
-          <input type="text" id="inp-nome" placeholder="O seu nome" oninput="A.nome=this.value" autocomplete="name" aria-label="Nome completo">
-          <span class="ferr">Por favor indique o seu nome.</span>
+      <!-- PASSO 5 -->
+      <div class="passo" data-passo="5">
+        <h2>Só faltam os seus contactos</h2>
+        <p class="sub">Para lhe enviarmos o diagnóstico completo.</p>
+
+        <div class="campo" data-campo="nome">
+          <label class="rotulo" for="inpNome">Nome completo</label>
+          <input type="text" id="inpNome" placeholder="O seu nome completo">
+          <div class="msg-erro">Indique o nome completo (mínimo 3 letras e um espaço).</div>
         </div>
-        <div class="fg" id="fg-tel">
-          <label for="inp-tel">Telemóvel</label>
-          <input type="tel" id="inp-tel" placeholder="+351 9XX XXX XXX" oninput="A.tel=this.value" autocomplete="tel" aria-label="Telemóvel">
-          <span class="ferr">Por favor indique um telemóvel válido (mínimo 9 dígitos).</span>
+
+        <div class="campo" data-campo="tel">
+          <label class="rotulo" for="inpTel">Telemóvel</label>
+          <input type="tel" id="inpTel" placeholder="912 345 678">
+          <div class="msg-erro">Indique um telemóvel válido (mínimo 9 dígitos).</div>
         </div>
-        <div class="fg" id="fg-email">
-          <label for="inp-email">E-mail</label>
-          <input type="email" id="inp-email" placeholder="o.seu@email.com" oninput="A.email=this.value" autocomplete="email" aria-label="E-mail">
-          <span class="ferr">Por favor indique um e-mail válido.</span>
+
+        <div class="campo" data-campo="email">
+          <label class="rotulo" for="inpEmail">E-mail</label>
+          <input type="email" id="inpEmail" placeholder="oseuemail@exemplo.com">
+          <div class="msg-erro">Indique um e-mail válido.</div>
         </div>
-        <p class="privacy">Ao submeter, confirma que aceita a <a href="#" tabindex="-1">política de privacidade</a>. Os seus dados são usados exclusivamente para personalizar o seu resultado.</p>
+
+        <div class="campo" data-campo="marcarAvaliacao">
+          <label class="rotulo" id="lbl-marcar">Quer marcar uma avaliação gratuita?</label>
+          <div class="opcao-lista" role="group" aria-labelledby="lbl-marcar">
+            <button type="button" class="opcao" data-valor="Sim, quero marcar">Sim, quero marcar</button>
+            <button type="button" class="opcao" data-valor="Talvez — primeiro quero saber mais">Talvez — primeiro quero saber mais</button>
+            <button type="button" class="opcao" data-valor="Não, só queria o diagnóstico">Não, só queria o diagnóstico</button>
+          </div>
+          <div class="msg-erro">Escolha uma opção.</div>
+        </div>
+
+        <div class="campo" data-campo="consentimento">
+          <label class="check-linha">
+            <input type="checkbox" id="chkConsent">
+            <span>Autorizo a Adilson Reis a contactar-me sobre o meu diagnóstico.</span>
+          </label>
+          <div class="msg-erro">É necessário aceitar para continuar.</div>
+        </div>
+
+        <div class="nav-botoes">
+          <button type="button" class="btn-voltar" data-voltar>Voltar</button>
+          <button type="button" class="btn-continuar" id="btnFinalizar">Ver o meu diagnóstico</button>
+        </div>
       </div>
 
     </div>
   </div>
-
-  <!-- FOOTER NAV -->
-  <div class="qftr">
-    <button class="btn-back inv" id="btnBack" onclick="prev()" type="button">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
-      Voltar
-    </button>
-    <button class="btn-nxt" id="btnNxt" onclick="next()" type="button">
-      <span id="btnTxt">Continuar</span>
-      <svg id="btnIcon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-      <div class="spin" id="sp"></div>
-    </button>
-  </div>
 </section>
+
+<!-- ===== BANNER COOKIES ===== -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-inner">
+    <p>Utilizamos cookies de publicidade para medir os resultados desta campanha. Pode aceitar ou recusar sem que isso afete o seu diagnóstico.</p>
+    <div class="cookie-botoes">
+      <button type="button" class="btn-recusar" id="btnRecusarCookies">Recusar</button>
+      <button type="button" class="btn-aceitar" id="btnAceitarCookies">Aceitar</button>
+    </div>
+  </div>
+</div>
 
 <script>
-/* ── CONFIG ── */
-const WEBHOOK_URL = 'https://WEBHOOK_GHL_ADILSON_PREENCHER';
-const PIXEL_ID    = 'PIXEL_AR_PREENCHER';
-const CHAVE       = 'sim_adilsonreis';
-const ORIGEM      = 'Adilson Reis — Simulador Troca de Casa';
-const PREFIXO     = '351';
-const TOTAL       = 5;
+(function(){
+  "use strict";
 
-/* ── ESTADO ── */
-let passo = 1;
-const A = {
-  tipo_procura:'', tipologia_procura:'', localizacao:'',
-  tipo_vender:'', tipologia_vender:'', estado_imovel:'', zona_atual:'',
-  credito_ativo:'', capital_divida:'', capitais_proprios:'',
-  prazo:'', motivo:'',
-  nome:'', tel:'', email:''
-};
+  var A = {
+    tipo:'', tipologia:'', area:'', localizacao:'', ano:'',
+    proprietario:'', acordo:'', documentos:[], encargos:'',
+    valor:'', origemValor:'', capitalDivida:'', margem:'',
+    motivo:'', prazo:'', ocupacao:'', jaVenda:'', tempoMercado:'',
+    nome:'', tel:'', email:'', marcarAvaliacao:''
+  };
+  var passoAtual = 1;
+  var TOTAL_PASSOS = 5;
+  var aEnviar = false;
 
-/* ── INICIAR ── */
-function iniciar(){
-  document.getElementById('hero').style.display='none';
-  document.getElementById('quiz').classList.add('visible');
-  ui(); window.scrollTo(0,0);
-}
+  var hero = document.getElementById('hero');
+  var quizWrap = document.getElementById('quizWrap');
+  var btnComecar = document.getElementById('btnComecar');
+  var barraProgresso = document.getElementById('barraProgresso');
+  var rotuloProgresso = document.getElementById('rotuloProgresso');
 
-/* ── SEL ── */
-function sel(btn,g){
-  document.querySelectorAll(`[data-g="${g}"]`).forEach(b=>b.classList.remove('sel'));
-  btn.classList.add('sel');
-  A[g]=btn.dataset.v;
-  const e=document.getElementById('e-'+g);
-  if(e) e.classList.remove('vis');
-}
+  btnComecar.addEventListener('click', function(){
+    hero.style.display = 'none';
+    quizWrap.classList.add('ativo');
+    atualizarProgresso();
+    window.scrollTo({top:0});
+  });
 
-/* ── TOGGLE VENDER ── */
-function tvToggle(){
-  const v=A.tipo_vender;
-  const isT=(v==='Terreno'), isN=(v==='Não preciso de vender');
-  const hide=(el,b)=>document.getElementById(el)?.classList.toggle('hidden',b);
-  hide('tv-tipologia-lbl', isT||isN);
-  hide('tv-tipologia-grid', isT||isN);
-  const e=document.getElementById('e-tipologia_vender');
-  if(e) e.classList.toggle('hidden', isT||isN);
-  hide('fg-estado', isN);
-  hide('fg-zona', isN);
-  if(isN){ A.tipologia_vender=''; A.estado_imovel=''; A.zona_atual=''; }
-  if(isT){ A.tipologia_vender='N/A'; }
-}
-
-/* ── TOGGLE CRÉDITO ── */
-function crToggle(){
-  const show=(A.credito_ativo==='Sim');
-  document.getElementById('cr-divida').classList.toggle('hidden',!show);
-  if(!show) A.capital_divida='';
-}
-
-/* ── VALIDAR ── */
-function validar(){
-  let ok=true;
-  const err=(id)=>{ const e=document.getElementById('e-'+id); if(e) e.classList.add('vis'); };
-  const fErr=(id)=>{ const e=document.getElementById(id); if(e) e.classList.add('err'); ok=false; };
-  const fOk=(id)=>{ const e=document.getElementById(id); if(e) e.classList.remove('err'); };
-
-  if(passo===1){
-    if(!A.tipo_procura){ err('tipo_procura'); ok=false; }
-    if(!A.tipologia_procura){ err('tipologia_procura'); ok=false; }
-    if(!A.localizacao?.trim()){ fErr('fg-loc'); } else fOk('fg-loc');
+  function atualizarProgresso(){
+    barraProgresso.style.width = (passoAtual/TOTAL_PASSOS*100) + '%';
+    rotuloProgresso.textContent = 'Passo ' + passoAtual + ' de ' + TOTAL_PASSOS;
+    rotuloProgresso.setAttribute('aria-valuenow', passoAtual);
   }
-  if(passo===2){
-    if(!A.tipo_vender){ err('tipo_vender'); ok=false; }
-    const naoV=(A.tipo_vender==='Não preciso de vender');
-    const isT=(A.tipo_vender==='Terreno');
-    if(!naoV&&!isT&&!A.tipologia_vender){ err('tipologia_vender'); ok=false; }
-    if(!naoV){
-      if(!A.estado_imovel){ fErr('fg-estado'); } else fOk('fg-estado');
-      if(!A.zona_atual?.trim()){ fErr('fg-zona'); } else fOk('fg-zona');
+
+  function mostrarPasso(n){
+    document.querySelectorAll('.passo').forEach(function(p){
+      p.classList.toggle('ativo', Number(p.dataset.passo) === n);
+    });
+    passoAtual = n;
+    atualizarProgresso();
+  }
+
+  // ---- seleção de opções tipo botão (single choice) ----
+  document.querySelectorAll('.campo[data-campo] .opcao').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var campo = btn.closest('.campo');
+      campo.querySelectorAll('.opcao').forEach(function(o){ o.classList.remove('selecionada'); });
+      btn.classList.add('selecionada');
+      var chave = campo.dataset.campo;
+      A[chave] = btn.dataset.valor;
+      limparErro(campo);
+      aplicarCondicionais();
+    });
+  });
+
+  // ---- chips multi-seleção (documentos) ----
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var campo = chip.closest('.campo');
+      var exclusiva = chip.dataset.exclusiva === '1';
+      if(exclusiva){
+        campo.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('selecionada'); });
+        chip.classList.add('selecionada');
+        A.documentos = [chip.dataset.valor];
+      } else {
+        var docExclusiva = campo.querySelector('.chip[data-exclusiva="1"]');
+        docExclusiva.classList.remove('selecionada');
+        chip.classList.toggle('selecionada');
+        var selecionados = [];
+        campo.querySelectorAll('.chip.selecionada').forEach(function(c){ selecionados.push(c.dataset.valor); });
+        A.documentos = selecionados.filter(function(v){ return v !== docExclusiva.dataset.valor; });
+      }
+      limparErro(campo);
+    });
+  });
+
+  // ---- perguntas condicionais ----
+  function aplicarCondicionais(){
+    // tipologia esconde-se se tipo = Terreno
+    var wrapTipologia = document.getElementById('wrapTipologia');
+    if(A.tipo === 'Terreno'){
+      wrapTipologia.classList.add('escondido');
+      A.tipologia = '';
+      wrapTipologia.querySelectorAll('.opcao').forEach(function(o){o.classList.remove('selecionada');});
+    } else {
+      wrapTipologia.classList.remove('escondido');
+    }
+
+    // acordo mostra-se se proprietario != "Só eu"
+    var wrapAcordo = document.getElementById('wrapAcordo');
+    if(A.proprietario && A.proprietario !== 'Só eu'){
+      wrapAcordo.classList.remove('escondido');
+    } else {
+      wrapAcordo.classList.add('escondido');
+      A.acordo = '';
+      wrapAcordo.querySelectorAll('.opcao').forEach(function(o){o.classList.remove('selecionada');});
+    }
+
+    // tempoMercado mostra-se só se jaVenda != "Não, ainda não"
+    var wrapTempoMercado = document.getElementById('wrapTempoMercado');
+    if(A.jaVenda && A.jaVenda !== 'Não, ainda não'){
+      wrapTempoMercado.classList.remove('escondido');
+    } else {
+      wrapTempoMercado.classList.add('escondido');
+      A.tempoMercado = '';
+      document.getElementById('selTempoMercado').value = '';
     }
   }
-  if(passo===3){
-    if(!A.credito_ativo){ err('credito_ativo'); ok=false; }
-    if(A.credito_ativo==='Sim'&&!A.capital_divida){ fErr('fg-divida'); ok=false; } else fOk('fg-divida');
-    if(!A.capitais_proprios){ err('capitais_proprios'); ok=false; }
-  }
-  if(passo===4){
-    if(!A.prazo){ err('prazo'); ok=false; }
-    if(!A.motivo){ err('motivo'); ok=false; }
-  }
-  if(passo===5){
-    if(!A.nome?.trim()){ fErr('fg-nome'); ok=false; } else fOk('fg-nome');
-    if(((A.tel||'').replace(/\D/g,'').length)<9){ fErr('fg-tel'); ok=false; } else fOk('fg-tel');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email||'')){ fErr('fg-email'); ok=false; } else fOk('fg-email');
-  }
-  return ok;
-}
 
-/* ── NAVEGAÇÃO ── */
-function next(){
-  if(!validar()){ window.scrollTo({top:0,behavior:'smooth'}); return; }
-  if(passo===TOTAL){ finalizar(); return; }
-  passo++; ui(); window.scrollTo({top:0,behavior:'smooth'});
-}
-function prev(){
-  if(passo>1){ passo--; ui(); window.scrollTo({top:0,behavior:'smooth'}); }
-}
-
-/* ── UI ── */
-function ui(){
-  document.querySelectorAll('.step').forEach((el,i)=>el.classList.toggle('act',i+1===passo));
-  document.getElementById('prog').style.width=((passo/TOTAL)*100)+'%';
-  document.getElementById('stepLbl').textContent=`Passo ${passo} de ${TOTAL}`;
-  document.getElementById('btnBack').classList.toggle('inv',passo===1);
-  const txt=document.getElementById('btnTxt');
-  if(txt) txt.textContent=(passo===TOTAL?'Ver o meu resultado':'Continuar');
-}
-
-/* ── NORMALIZAR TEL ── */
-function normTel(v){
-  let d=(v||'').replace(/\D/g,'');
-  if(!d) return '';
-  if(d.indexOf('00')===0) d=d.slice(2);
-  if(d.length===9) d=PREFIXO+d;
-  return '+'+d;
-}
-
-/* ── SCORE ── */
-function calcScore(){
-  let s=5;
-  if(A.capitais_proprios==='Nenhum') s-=1;
-  else if(A.capitais_proprios==='20 000 – 60 000 €') s+=1;
-  else if(A.capitais_proprios==='Mais de 60 000 €') s+=2;
-  if(A.credito_ativo==='Não') s+=1;
-  if(A.prazo==='O mais rápido possível') s-=1;
-  else if(A.prazo==='3 a 6 meses') s+=1;
-  else if(A.prazo==='Mais de 6 meses') s+=1;
-  if(A.tipo_vender==='Não preciso de vender') s+=1;
-  if(A.tipo_procura&&A.tipo_vender&&A.tipo_procura===A.tipo_vender&&A.tipo_vender!=='Não preciso de vender') s+=0.5;
-  if(A.capital_divida==='Mais de 200 000 €') s-=1;
-  return Math.min(10,Math.max(0,s));
-}
-
-/* ── WEBHOOK ── */
-function enviarWebhook(tel,first,last,score,eid){
-  try{
-    fetch(WEBHOOK_URL,{
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=UTF-8'},
-      keepalive:true,
-      body:JSON.stringify({
-        name:A.nome, first_name:first, last_name:last,
-        phone:tel, email:A.email,
-        timestamp:new Date().toISOString(),
-        origem:ORIGEM, pagina_url:window.location.href,
-        event_id:eid, score_viabilidade:Number(score.toFixed(1)),
-        procura_tipo:A.tipo_procura, procura_tipologia:A.tipologia_procura,
-        procura_localizacao:A.localizacao, vender_tipo:A.tipo_vender,
-        vender_tipologia:A.tipologia_vender, vender_estado:A.estado_imovel,
-        vender_zona:A.zona_atual, credito_ativo:A.credito_ativo,
-        capital_divida:A.capital_divida, capitais_proprios:A.capitais_proprios,
-        prazo:A.prazo, motivo:A.motivo,
-        raw:{...A}
-      })
+  // ---- inputs de texto/select ----
+  function ligarInput(id, chave){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){
+      A[chave] = el.value;
+      limparErro(el.closest('.campo'));
     });
-  }catch(e){console.warn('Webhook:',e);}
-}
+    el.addEventListener('change', function(){
+      A[chave] = el.value;
+      limparErro(el.closest('.campo'));
+      aplicarCondicionais();
+    });
+  }
+  ligarInput('inpArea','area');
+  ligarInput('inpLocal','localizacao');
+  ligarInput('selAno','ano');
+  ligarInput('selValor','valor');
+  ligarInput('selCapital','capitalDivida');
+  ligarInput('selMotivo','motivo');
+  ligarInput('selTempoMercado','tempoMercado');
+  ligarInput('inpNome','nome');
+  ligarInput('inpTel','tel');
+  ligarInput('inpEmail','email');
 
-/* ── FINALIZAR (Bloco 3 — ordem e tempos exatos) ── */
-function finalizar(){
-  const btn=document.getElementById('btnNxt');
-  btn.disabled=true;
-  const icon=document.getElementById('btnIcon'); if(icon) icon.style.display='none';
-  const sp=document.getElementById('sp'); if(sp) sp.style.display='block';
+  document.getElementById('chkConsent').addEventListener('change', function(e){
+    limparErro(e.target.closest('.campo'));
+  });
 
-  const score=calcScore();
-  const tel=normTel(A.tel);
-  const parts=(A.nome||'').trim().split(/\s+/);
-  const first=parts[0]||'', last=parts.slice(1).join(' ')||'';
-  const eid='lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
-
-  // 1) sessionStorage
-  try{ sessionStorage.setItem(CHAVE, JSON.stringify({A,score})); }catch(e){}
-
-  // 2) Advanced Matching
-  if(typeof fbq==='function'){
-    fbq('init',PIXEL_ID,{em:A.email,ph:tel,fn:first,ln:last});
+  function limparErro(campo){ if(campo) campo.classList.remove('erro'); }
+  function marcarErro(campo){
+    campo.classList.add('erro');
+    campo.scrollIntoView({behavior:'smooth', block:'center'});
   }
 
-  // 3) Lead event
-  if(typeof fbq==='function'){
-    fbq('track','Lead',{
-      content_name:ORIGEM, content_category:'Adilson Reis',
-      value:Number(score.toFixed(1)), currency:'EUR'
-    },{eventID:eid});
+  // ---- validação por passo ----
+  function validarPasso(n){
+    var invalidos = [];
+
+    if(n === 1){
+      if(!A.tipo) invalidos.push('tipo');
+      if(A.tipo !== 'Terreno' && !A.tipologia) invalidos.push('tipologia');
+      var area = Number(A.area);
+      if(!A.area || area < 10 || area > 5000) invalidos.push('area');
+      if(!A.localizacao || A.localizacao.trim().length < 2) invalidos.push('localizacao');
+      if(!A.ano) invalidos.push('ano');
+    }
+    if(n === 2){
+      if(!A.proprietario) invalidos.push('proprietario');
+      if(A.proprietario !== 'Só eu' && !A.acordo) invalidos.push('acordo');
+      if(!A.documentos.length) invalidos.push('documentos');
+      if(!A.encargos) invalidos.push('encargos');
+    }
+    if(n === 3){
+      if(!A.valor) invalidos.push('valor');
+      if(!A.origemValor) invalidos.push('origemValor');
+      if(!A.capitalDivida) invalidos.push('capitalDivida');
+      if(!A.margem) invalidos.push('margem');
+    }
+    if(n === 4){
+      if(!A.motivo) invalidos.push('motivo');
+      if(!A.prazo) invalidos.push('prazo');
+      if(!A.ocupacao) invalidos.push('ocupacao');
+      if(!A.jaVenda) invalidos.push('jaVenda');
+      if(A.jaVenda && A.jaVenda !== 'Não, ainda não' && !A.tempoMercado) invalidos.push('tempoMercado');
+    }
+    if(n === 5){
+      if(!A.nome || A.nome.trim().length < 3 || A.nome.trim().indexOf(' ') === -1) invalidos.push('nome');
+      var digitosTel = (A.tel||'').replace(/\D/g,'');
+      if(digitosTel.length < 9) invalidos.push('tel');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email||'')) invalidos.push('email');
+      if(!A.marcarAvaliacao) invalidos.push('marcarAvaliacao');
+      if(!document.getElementById('chkConsent').checked) invalidos.push('consentimento');
+    }
+
+    var primeiroInvalido = null;
+    invalidos.forEach(function(chave){
+      var campo = document.querySelector('.passo[data-passo="'+n+'"] .campo[data-campo="'+chave+'"]');
+      if(campo){
+        campo.classList.add('erro');
+        if(!primeiroInvalido) primeiroInvalido = campo;
+      }
+    });
+    if(primeiroInvalido) primeiroInvalido.scrollIntoView({behavior:'smooth', block:'center'});
+    return invalidos.length === 0;
   }
 
-  // 4) Webhook
-  enviarWebhook(tel,first,last,score,eid);
+  document.querySelectorAll('[data-avancar]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var passoEl = btn.closest('.passo');
+      var n = Number(passoEl.dataset.passo);
+      if(validarPasso(n)){
+        mostrarPasso(n+1);
+        window.scrollTo({top:quizWrap.offsetTop - 10, behavior:'smooth'});
+      }
+    });
+  });
+  document.querySelectorAll('[data-voltar]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var passoEl = btn.closest('.passo');
+      var n = Number(passoEl.dataset.passo);
+      mostrarPasso(n-1);
+    });
+  });
 
-  // 5) Redirect (800ms — tempo para o beacon do pixel)
-  let gone=false;
-  const go=()=>{if(gone)return;gone=true;window.location.href='resultado.html';};
-  setTimeout(go,800);
-}
+  // ===== BLOCO 5 — MOTOR DE DIAGNÓSTICO =====
+  function clamp(v){ return Math.max(0, Math.min(100, v)); }
+
+  function diagnosticar(){
+    // ---- EIXO 1 · DOCUMENTAÇÃO ----
+    var doc = 100;
+    var pesos = {
+      'Caderneta predial': 10,
+      'Certidão permanente do registo': 10,
+      'Licença de utilização': 15,
+      'Certificado energético': 25
+    };
+    var docsEmFalta = [];
+    Object.keys(pesos).forEach(function(nomeDoc){
+      if(A.documentos.indexOf(nomeDoc) === -1){
+        doc -= pesos[nomeDoc];
+        docsEmFalta.push(nomeDoc);
+      }
+    });
+    if(A.encargos === 'Hipoteca — tenho crédito') doc -= 5;
+    else if(A.encargos === 'Penhora ou processo judicial') doc -= 30;
+    else if(A.encargos === 'Usufruto') doc -= 20;
+    else if(A.encargos === 'Não sei') doc -= 10;
+
+    if(A.proprietario === 'É uma herança ou partilha') doc -= 15;
+    else if(A.proprietario === 'Vários proprietários') doc -= 10;
+    if(A.acordo === 'Ainda não há acordo entre todos') doc -= 20;
+    else if(A.acordo === 'Não sei / ainda não falámos') doc -= 15;
+    doc = clamp(doc);
+
+    // ---- EIXO 2 · PREÇO VS MERCADO ----
+    var preco;
+    if(A.origemValor === 'Fiz uma avaliação profissional') preco = 90;
+    else if(A.origemValor === 'Vi anúncios de casas parecidas') preco = 68;
+    else if(A.origemValor === 'É o valor de que preciso para os meus planos') preco = 32;
+    else preco = 45; // não faço ideia
+
+    if(A.margem === 'Sim, tenho alguma margem') preco += 10;
+    else if(A.margem === 'Pouca — só para fechar negócio') preco -= 5;
+    else if(A.margem === 'Nenhuma, é este valor') preco -= 15;
+    if(A.valor === 'Ainda não defini') preco -= 8;
+
+    if(A.tempoMercado === '3-6 meses') preco -= 12;
+    else if(A.tempoMercado === 'Mais de 6 meses') preco -= 22;
+    preco = clamp(preco);
+
+    // ---- EIXO 3 · ESTADO E PRONTIDÃO ----
+    var estado = 78;
+    if(A.ocupacao === 'Está vazio') estado += 15;
+    else if(A.ocupacao === 'Vivo lá') estado += 5;
+    else if(A.ocupacao === 'Uso ocasional') estado += 5;
+    else if(A.ocupacao === 'Está arrendado a inquilinos') estado -= 30;
+
+    if(A.ano === 'Antes de 1980') estado -= 15;
+    else if(A.ano === '1980-2000') estado -= 5;
+    else if(A.ano === 'Depois de 2015') estado += 8;
+    else if(A.ano === 'Não sei ao certo') estado -= 5;
+
+    if(A.prazo === 'Estou só a explorar a ideia') estado -= 10;
+    estado = clamp(estado);
+
+    var global = doc*0.35 + preco*0.40 + estado*0.25;
+
+    var tempoEstimado, notaTempo;
+    if(global >= 80){ tempoEstimado = '4 a 8 semanas'; notaTempo = 'A sua casa está pronta a ir a mercado.'; }
+    else if(global >= 65){ tempoEstimado = '6 a 10 semanas'; notaTempo = 'Está quase — faltam ajustes pontuais.'; }
+    else if(global >= 50){ tempoEstimado = '2 a 4 meses'; notaTempo = 'Há pontos a resolver antes de anunciar.'; }
+    else if(global >= 35){ tempoEstimado = '4 a 6 meses'; notaTempo = 'Vários travões vão atrasar a venda.'; }
+    else { tempoEstimado = 'Mais de 6 meses'; notaTempo = 'Sem intervenção, a venda vai arrastar-se.'; }
+
+    // ---- TRAVÕES (dinâmicos, por gravidade, máx 3) ----
+    var travoesPossiveis = [];
+    if(A.documentos.indexOf('Certificado energético') === -1){
+      travoesPossiveis.push({t:'Falta o certificado energético', d:'É obrigatório por lei para anunciar o imóvel.'});
+    }
+    if(A.encargos === 'Penhora ou processo judicial'){
+      travoesPossiveis.push({t:'Penhora sobre o imóvel', d:'Tem de ser levantada antes da escritura.'});
+    }
+    if(A.acordo === 'Ainda não há acordo entre todos' || A.acordo === 'Não sei / ainda não falámos'){
+      travoesPossiveis.push({t:'Não há acordo entre proprietários', d:'A escritura precisa da assinatura de todos.'});
+    }
+    if(A.encargos === 'Usufruto'){
+      travoesPossiveis.push({t:'Usufruto sobre o imóvel', d:'O usufrutuário tem de dar o seu consentimento.'});
+    }
+    if(A.ocupacao === 'Está arrendado a inquilinos'){
+      travoesPossiveis.push({t:'Imóvel arrendado', d:'Reduz o número de compradores e afeta o preço.'});
+    }
+    if(A.origemValor === 'É o valor de que preciso para os meus planos'){
+      travoesPossiveis.push({t:'Preço ancorado na necessidade', d:'O mercado não paga o que precisamos, paga o que vale.'});
+    }
+    if(A.origemValor === 'Sinceramente, não faço ideia'){
+      travoesPossiveis.push({t:'Não sabe quanto vale a casa', d:'Anunciar acima do mercado queima o imóvel nas primeiras semanas.'});
+    }
+    if(A.tempoMercado === 'Mais de 6 meses'){
+      travoesPossiveis.push({t:'Demasiado tempo no mercado', d:'Um anúncio antigo transmite a ideia de que há um problema.'});
+    }
+    if(A.jaVenda === 'Sim, com agência em exclusivo'){
+      travoesPossiveis.push({t:'Contrato de exclusividade ativo', d:'Só pode mudar de agência no fim do contrato atual.'});
+    }
+    if(docsEmFalta.length >= 3){
+      travoesPossiveis.push({t:'Faltam '+docsEmFalta.length+' documentos', d:'Reunir tudo demora semanas — comece já.'});
+    }
+    if(A.prazo === 'O mais rápido possível' && A.margem === 'Nenhuma, é este valor'){
+      travoesPossiveis.push({t:'Quer vender depressa mas sem ceder no preço', d:'Tem de escolher: ou a velocidade, ou o valor pedido.'});
+    }
+    var travoes = travoesPossiveis.slice(0,3);
+
+    // ---- PRÓXIMOS PASSOS ----
+    var passos = [];
+    if(A.documentos.indexOf('Certificado energético') === -1){
+      passos.push('Tratar do certificado energético — é o primeiro bloqueio legal a resolver.');
+    }
+    if(A.acordo === 'Ainda não há acordo entre todos' || A.acordo === 'Não sei / ainda não falámos'){
+      passos.push('Alinhar o acordo entre todos os proprietários antes de mostrar a casa.');
+    }
+    if(preco < 65){
+      passos.push('Pedir uma avaliação profissional para ancorar o preço na realidade do mercado.');
+    }
+    if(A.ocupacao === 'Está arrendado a inquilinos'){
+      passos.push('Definir a estratégia com o inquilino antes de avançar com visitas.');
+    }
+    passos.push('Preparar a casa para visitas — arrumação, luz e pequenos reparos.');
+    passos = passos.slice(0,4);
+
+    return {
+      scoreDocumentacao: Math.round(doc),
+      scorePreco: Math.round(preco),
+      scoreEstado: Math.round(estado),
+      scoreGlobal: Math.round(global),
+      tempoEstimado: tempoEstimado,
+      notaTempo: notaTempo,
+      docsEmFalta: docsEmFalta,
+      travoes: travoes,
+      passos: passos
+    };
+  }
+
+  // ===== BLOCO 3 — FLUXO TÉCNICO =====
+  function normalizarTel(v){
+    var d = (v||'').replace(/\D/g,'');
+    if(!d) return '';
+    if(d.indexOf('00') === 0) d = d.slice(2);
+    if(d.length === 9) d = '351' + d;
+    return '+' + d;
+  }
+
+  function enviarWebhook(tel, first, last, D, eventId){
+    var WEBHOOK_URL = '<WEBHOOK_URL_AQUI>';
+    var payload = {
+      name: A.nome, first_name: first, last_name: last, phone: tel, email: A.email,
+      timestamp: new Date().toISOString(),
+      origem: 'Diagnóstico de Venda — Adilson Reis',
+      pagina_url: window.location.href,
+      event_id: eventId,
+      consentimento_rgpd: temConsentimento() ? 'Sim' : 'Não',
+      imovel_tipo: A.tipo, imovel_tipologia: A.tipologia, imovel_area: A.area,
+      imovel_localizacao: A.localizacao, imovel_ano: A.ano,
+      titularidade: A.proprietario, acordo_venda: A.acordo,
+      documentos_que_tem: A.documentos.join(' | '),
+      documentos_em_falta: D.docsEmFalta.join(' | '),
+      encargos: A.encargos,
+      valor_pretendido: A.valor, origem_do_valor: A.origemValor,
+      capital_em_divida: A.capitalDivida, flexibilidade_preco: A.margem,
+      motivo_venda: A.motivo, prazo_venda: A.prazo, ocupacao: A.ocupacao,
+      ja_no_mercado: A.jaVenda, tempo_no_mercado: A.tempoMercado,
+      quer_avaliacao: A.marcarAvaliacao,
+      score_documentacao: D.scoreDocumentacao, score_preco: D.scorePreco,
+      score_estado: D.scoreEstado, score_global: D.scoreGlobal,
+      tempo_estimado: D.tempoEstimado,
+      travoes: D.travoes.map(function(t){return t.t;}).join(' | '),
+      raw: Object.assign({}, A)
+    };
+
+    if(!WEBHOOK_URL || WEBHOOK_URL.indexOf('AQUI') !== -1){
+      console.log('[MODO DEMO] payload que seria enviado ao GoHighLevel:', payload);
+      return;
+    }
+    fetch(WEBHOOK_URL, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      keepalive:true,
+      body: JSON.stringify(payload)
+    }).catch(function(err){ console.log('Falha ao enviar webhook:', err); });
+  }
+
+  var btnFinalizar = document.getElementById('btnFinalizar');
+  btnFinalizar.addEventListener('click', finalizar);
+
+  function finalizar(){
+    if(!validarPasso(5)) return;
+    if(aEnviar) return;
+    aEnviar = true;
+    btnFinalizar.disabled = true;
+    btnFinalizar.textContent = 'A preparar o seu diagnóstico...';
+
+    var D = diagnosticar();
+    var tel = normalizarTel(A.tel);
+    var partes = (A.nome||'').trim().split(/\s+/);
+    var first = partes[0] || '';
+    var last = partes.slice(1).join(' ') || '';
+    var eventId = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+
+    try {
+      sessionStorage.setItem(CHAVE_UNICA, JSON.stringify({A:A, D:D, eventId:eventId, ts:Date.now()}));
+    } catch(e){}
+
+    if(PIXEL_ATIVO && typeof fbq === 'function'){
+      fbq('init', PIXEL_ID, { em:A.email, ph:tel, fn:first, ln:last });
+      fbq('track', 'Lead', {
+        content_name: 'Diagnóstico de Venda — Adilson Reis',
+        content_category: 'Adilson Reis'
+      }, { eventID: eventId });
+    }
+
+    enviarWebhook(tel, first, last, D, eventId);
+
+    var jaFoi = false;
+    var ir = function(){
+      if(jaFoi) return;
+      jaFoi = true;
+      window.location.href = 'resultado.html';
+    };
+    setTimeout(ir, 800);
+    setTimeout(ir, 2500);
+  }
+
+  // ===== BANNER DE CONSENTIMENTO =====
+  var cookieBanner = document.getElementById('cookieBanner');
+  if(!temConsentimento()){
+    var recusado = false;
+    try { recusado = localStorage.getItem(CHAVE_CONSENTIMENTO) === 'recusado'; } catch(e){}
+    if(!recusado) cookieBanner.classList.add('mostrar');
+  }
+  document.getElementById('btnAceitarCookies').addEventListener('click', function(){
+    try { localStorage.setItem(CHAVE_CONSENTIMENTO, 'aceite'); } catch(e){}
+    cookieBanner.classList.remove('mostrar');
+    carregarPixel();
+  });
+  document.getElementById('btnRecusarCookies').addEventListener('click', function(){
+    try { localStorage.setItem(CHAVE_CONSENTIMENTO, 'recusado'); } catch(e){}
+    cookieBanner.classList.remove('mostrar');
+  });
+
+})();
 </script>
 </body>
 </html>
