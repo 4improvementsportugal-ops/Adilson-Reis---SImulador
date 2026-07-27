@@ -1,300 +1,680 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>O seu diagnóstico | Adilson Reis</title>
-<script>
-  // ===== BLOCO 3 — a ordem aqui é sagrada =====
-  var CHAVE_UNICA = 'diag_adilsonreis';
-  var CHAVE_CONSENTIMENTO = CHAVE_UNICA + '_cookies';
-  var CHAVE_PV = CHAVE_UNICA + '_pv';
-  var PIXEL_ID = '<PIXEL_ID_AQUI>';
-  var PIXEL_ATIVO = PIXEL_ID.indexOf('AQUI') === -1;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seu Diagnóstico — Adilson Reis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-  // 1º lê o sessionStorage
-  var dadosBrutos = null;
-  try { dadosBrutos = sessionStorage.getItem(CHAVE_UNICA); } catch(e){}
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  // 2º sem dados válidos -> volta para o index, NUNCA carrega pixel
-  if(!dadosBrutos){
-    window.location.replace('index.html');
-  }
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --azul-escuro:#0B2E4E;
-    --azul-medio:#1E5F8C;
-    --azul-claro:#D8E9F5;
-    --branco:#FFFFFF;
-    --cinza-claro:#F4F7FA;
-    --cinza-texto:#4A5A68;
-    --texto-escuro:#12222F;
-    --verde:#1E8A5F;
-    --terracota:#C2703D;
-    --vermelho:#C0392B;
-    --sombra:0 12px 32px rgba(11,46,78,.12);
-    --raio:18px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Inter',sans-serif;color:var(--texto-escuro);background:var(--cinza-claro);line-height:1.5;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em;}
-  .container{max-width:640px;margin:0 auto;padding:0 20px 60px;}
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e2228;
+      background: #ffffff;
+      line-height: 1.6;
+    }
 
-  .cabecalho{background:var(--azul-escuro);color:#fff;padding:36px 20px 44px;text-align:center;}
-  .cabecalho .rotulo{font-size:14px;color:#BFD6E8;font-weight:500;margin-bottom:6px;}
-  .cabecalho .tempo{font-size:clamp(30px,8vw,44px);margin-bottom:8px;}
-  .cabecalho .nota{font-size:15px;color:#DCEAF4;max-width:38ch;margin:0 auto 14px;}
-  .cabecalho .aviso{font-size:12px;color:#9FC1DA;max-width:40ch;margin:0 auto;}
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
 
-  .secao{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:22px 20px;margin-top:-22px;position:relative;z-index:1;margin-bottom:18px;}
-  .secao h2{font-size:18px;color:var(--azul-escuro);margin-bottom:14px;}
-  .secao .legenda{font-size:12.5px;color:var(--cinza-texto);margin-top:4px;}
+    /* HEADER */
+    .header {
+      background: #043c85;
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+      margin: -40px -20px 40px -20px;
+      border-radius: 0;
+    }
 
-  .eixo{margin-bottom:18px;}
-  .eixo:last-child{margin-bottom:0;}
-  .eixo-topo{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px;}
-  .eixo-barra-track{height:10px;background:var(--cinza-claro);border-radius:999px;overflow:hidden;}
-  .eixo-barra{height:100%;border-radius:999px;width:0;transition:width 1.1s ease;}
-  .cor-verde{background:var(--verde);}
-  .cor-terracota{background:var(--terracota);}
-  .cor-vermelho{background:var(--vermelho);}
+    @media (max-width: 600px) {
+      .header {
+        padding: 40px 20px;
+        margin: -40px -20px 40px -20px;
+      }
+    }
 
-  .doc-linha{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #EEF2F6;}
-  .doc-linha:last-child{border-bottom:none;}
-  .doc-icone{width:22px;height:22px;border-radius:50%;flex:0 0 22px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;}
-  .doc-ok{background:var(--verde);}
-  .doc-falta{background:var(--vermelho);}
-  .doc-nome{font-size:14.5px;font-weight:600;}
-  .doc-onde{font-size:12.5px;color:var(--cinza-texto);}
-  .doc-tag{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:var(--vermelho);background:#FCEBEA;padding:2px 8px;border-radius:999px;}
-  .doc-subtitulo{font-size:13.5px;color:var(--cinza-texto);margin-bottom:10px;}
+    .header-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
 
-  .travao{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EEF2F6;}
-  .travao:last-child{border-bottom:none;}
-  .travao-num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--azul-claro);color:var(--azul-escuro);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
-  .travao-titulo{font-size:14.5px;font-weight:600;margin-bottom:2px;}
-  .travao-texto{font-size:13px;color:var(--cinza-texto);}
-  .caixa-verde{background:#E8F6EF;border:1px solid #BFE6D3;color:#155C3F;padding:14px;border-radius:12px;font-size:14px;font-weight:500;}
+    .header-time {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 8vw, 64px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
 
-  .passo-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #EEF2F6;}
-  .passo-item:last-child{border-bottom:none;}
-  .passo-num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--azul-medio);color:#fff;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;}
-  .passo-texto{font-size:14px;color:var(--texto-escuro);}
+    .header-message {
+      font-size: 16px;
+      opacity: 0.95;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
 
-  .cta{background:var(--azul-escuro);color:#fff;border-radius:var(--raio);padding:26px 20px;text-align:center;}
-  .cta h2{color:#fff;font-size:20px;margin-bottom:8px;}
-  .cta p{font-size:14px;color:#DCEAF4;margin-bottom:18px;}
-  .cta-botoes{display:flex;flex-direction:column;gap:10px;}
-  .cta-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;}
-  .cta-whats{background:#25D366;color:#fff;}
-  .cta-ligar{background:var(--azul-medio);color:#fff;}
-  .cta-insta{background:transparent;color:#DCEAF4;border:1.5px solid rgba(255,255,255,.35);font-size:13.5px;}
-</style>
+    .header-disclaimer {
+      font-size: 12px;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #1e2228;
+    }
+
+    /* EIXOS */
+    .eixos-grid {
+      display: grid;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .eixo {
+      padding: 24px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .eixo-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4a5568;
+      margin-bottom: 12px;
+    }
+
+    .eixo-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e2228;
+      margin-bottom: 16px;
+    }
+
+    .eixo-bar {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .eixo-fill {
+      height: 100%;
+      transition: width 1.1s ease-out;
+      border-radius: 6px;
+    }
+
+    .eixo-fill.verde { background: #16a34a; }
+    .eixo-fill.terracota { background: #d97706; }
+    .eixo-fill.vermelho { background: #dc2626; }
+
+    .eixo-percent {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e2228;
+    }
+
+    .eixo-description {
+      font-size: 13px;
+      color: #4a5568;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    /* CHECKLIST */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .checklist-item {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      align-items: flex-start;
+    }
+
+    .checklist-icon {
+      font-size: 20px;
+      min-width: 24px;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .checklist-content {
+      flex: 1;
+    }
+
+    .checklist-title {
+      font-weight: 600;
+      color: #1e2228;
+      margin-bottom: 4px;
+    }
+
+    .checklist-desc {
+      font-size: 13px;
+      color: #4a5568;
+      line-height: 1.4;
+    }
+
+    .checklist-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    .checklist-summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: #043c85;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* TRAVÕES */
+    .travoes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .travao {
+      padding: 20px;
+      background: white;
+      border-left: 4px solid #dc2626;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .travao-number {
+      display: inline-block;
+      background: #dc2626;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .travao-title {
+      font-weight: 600;
+      color: #1e2228;
+      font-size: 15px;
+    }
+
+    .travao-desc {
+      font-size: 13px;
+      color: #4a5568;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .no-travoes {
+      padding: 24px;
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      border-radius: 8px;
+      color: #16a34a;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* PRÓXIMOS PASSOS */
+    .passos-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .passo {
+      padding: 20px;
+      background: #e8f0fa;
+      border: 1px solid #043c85;
+      border-radius: 10px;
+    }
+
+    .passo-number {
+      display: inline-block;
+      background: #043c85;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .passo-title {
+      font-weight: 600;
+      color: #1e2228;
+      font-size: 15px;
+    }
+
+    .passo-desc {
+      font-size: 13px;
+      color: #4a5568;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: #043c85;
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+      margin: 60px -40px 0 -40px;
+      border-radius: 0;
+    }
+
+    @media (max-width: 600px) {
+      .cta-section {
+        padding: 40px 20px;
+        margin: 40px -20px 0 -20px;
+      }
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 6vw, 36px);
+      font-weight: 600;
+      margin-bottom: 32px;
+      line-height: 1.3;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 600px) {
+      .cta-buttons {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-call {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-call:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .btn-instagram {
+      font-size: 12px;
+      color: white;
+      text-decoration: underline;
+      background: transparent;
+      border: none;
+      padding: 8px 0;
+      margin-top: 8px;
+    }
+
+    .btn-instagram:hover {
+      opacity: 0.8;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div id="conteudo" style="display:none;">
-  <header class="cabecalho">
-    <div class="rotulo" id="rotuloNome">O seu diagnóstico</div>
-    <div class="tempo" id="tempoEstimado">—</div>
-    <p class="nota" id="notaTempo"></p>
-    <p class="aviso">Estimativa indicativa. Não substitui uma avaliação presencial.</p>
-  </header>
+  <div class="header">
+    <div class="header-label">O seu diagnóstico</div>
+    <div class="header-time" id="tempoEstimado">6 a 10 semanas</div>
+    <div class="header-message" id="mensagem">Está quase — faltam ajustes pontuais.</div>
+    <div class="header-disclaimer">Estimativa indicativa. Não substitui uma avaliação presencial.</div>
+  </div>
 
   <div class="container">
 
-    <section class="secao">
-      <h2>Os três eixos da sua venda</h2>
+    <!-- EIXOS -->
+    <section class="section">
+      <h2 class="section-title">Seu desempenho por eixo</h2>
+      <div class="eixos-grid">
+        <div class="eixo">
+          <div class="eixo-label">Eixo 1</div>
+          <div class="eixo-title">Documentação</div>
+          <div class="eixo-bar">
+            <div class="eixo-fill" id="doc-fill" style="width: 0%"></div>
+          </div>
+          <div class="eixo-percent"><span id="doc-score">75</span>%</div>
+          <div class="eixo-description">Mede se tem os documentos necessários e se há encargos ou questões de titularidade.</div>
+        </div>
 
-      <div class="eixo">
-        <div class="eixo-topo"><span>Documentação</span><span id="valDoc">0%</span></div>
-        <div class="eixo-barra-track"><div class="eixo-barra" id="barraDoc"></div></div>
-        <p class="legenda">Mede se tem os documentos e encargos resolvidos para escriturar sem atrasos.</p>
-      </div>
+        <div class="eixo">
+          <div class="eixo-label">Eixo 2</div>
+          <div class="eixo-title">Preço vs. Mercado</div>
+          <div class="eixo-bar">
+            <div class="eixo-fill" id="preco-fill" style="width: 0%"></div>
+          </div>
+          <div class="eixo-percent"><span id="preco-score">68</span>%</div>
+          <div class="eixo-description">Avalia se o valor pretendido é realista e se tem margem de negociação.</div>
+        </div>
 
-      <div class="eixo">
-        <div class="eixo-topo"><span>Preço vs. Mercado</span><span id="valPreco">0%</span></div>
-        <div class="eixo-barra-track"><div class="eixo-barra" id="barraPreco"></div></div>
-        <p class="legenda">Mede se o valor pedido está ancorado na realidade do mercado ou nas suas necessidades.</p>
-      </div>
-
-      <div class="eixo">
-        <div class="eixo-topo"><span>Estado e Prontidão</span><span id="valEstado">0%</span></div>
-        <div class="eixo-barra-track"><div class="eixo-barra" id="barraEstado"></div></div>
-        <p class="legenda">Mede se o imóvel está pronto para receber visitas e gerar boas propostas.</p>
+        <div class="eixo">
+          <div class="eixo-label">Eixo 3</div>
+          <div class="eixo-title">Estado e Prontidão</div>
+          <div class="eixo-bar">
+            <div class="eixo-fill" id="estado-fill" style="width: 0%"></div>
+          </div>
+          <div class="eixo-percent"><span id="estado-score">82</span>%</div>
+          <div class="eixo-description">Considera o estado físico do imóvel, ocupação e tempo que já está no mercado.</div>
+        </div>
       </div>
     </section>
 
-    <section class="secao">
-      <h2>Checklist de documentos</h2>
-      <p class="doc-subtitulo" id="subtituloDocs"></p>
-      <div id="listaDocumentos"></div>
-    </section>
+    <!-- CHECKLIST -->
+    <section class="section">
+      <h2 class="section-title">Documentos</h2>
+      <div class="checklist">
+        <div class="checklist-item">
+          <div class="checklist-icon" id="icon-caderneta">✓</div>
+          <div class="checklist-content">
+            <div class="checklist-title">Caderneta Predial</div>
+            <div class="checklist-desc">Identificação de propriedades — conservatória do registo predial.</div>
+          </div>
+        </div>
 
-    <section class="secao">
-      <h2>O que está a travar a sua venda</h2>
-      <div id="listaTravoes"></div>
-    </section>
+        <div class="checklist-item">
+          <div class="checklist-icon" id="icon-certidao">✓</div>
+          <div class="checklist-content">
+            <div class="checklist-title">Certidão Permanente do Registo</div>
+            <div class="checklist-desc">Estado atual do registo — cartório ou online via Conservatória.</div>
+          </div>
+        </div>
 
-    <section class="secao">
-      <h2>O que fazer a seguir</h2>
-      <div id="listaPassos"></div>
-    </section>
+        <div class="checklist-item">
+          <div class="checklist-icon" id="icon-licenca">✓</div>
+          <div class="checklist-content">
+            <div class="checklist-title">Licença de Utilização</div>
+            <div class="checklist-desc">Comprovação de legalidade — câmara municipal ou arquivos.</div>
+          </div>
+        </div>
 
-    <section class="cta" id="ctaFinal">
-      <h2 id="ctaTitulo">Quer saber quanto vale MESMO a sua casa?</h2>
-      <p id="ctaTexto">Fale connosco e leve o diagnóstico completo para uma conversa real.</p>
-      <div class="cta-botoes">
-        <a class="cta-btn cta-whats" id="linkWhats" href="#" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
-        <a class="cta-btn cta-ligar" href="tel:+351916657767">📞 Ligar agora</a>
-        <a class="cta-btn cta-insta" href="https://www.instagram.com/adilsonreisagenteimobiliario/" target="_blank" rel="noopener">Seguir no Instagram</a>
+        <div class="checklist-item">
+          <div class="checklist-icon" id="icon-energetico">✓</div>
+          <div class="checklist-content">
+            <div class="checklist-title">Certificado Energético</div>
+            <div class="checklist-desc">Obrigatório por lei — perito certificado ou em linha.</div>
+            <div class="checklist-badge" id="badge-energetico" style="display: none;">BLOQUEIA O ANÚNCIO</div>
+          </div>
+        </div>
       </div>
+
+      <div class="checklist-summary" id="checklist-summary">Tem tudo.</div>
+    </section>
+
+    <!-- TRAVÕES -->
+    <section class="section">
+      <h2 class="section-title">O que está a travar a sua venda</h2>
+      <div id="travoes-container"></div>
+    </section>
+
+    <!-- PRÓXIMOS PASSOS -->
+    <section class="section">
+      <h2 class="section-title">O que fazer a seguir</h2>
+      <div class="passos-grid" id="passos-container"></div>
     </section>
 
   </div>
-</div>
 
-<script>
-(function(){
-  "use strict";
-  var dados = null;
-  try {
-    var bruto = sessionStorage.getItem(CHAVE_UNICA);
-    if(bruto) dados = JSON.parse(bruto);
-  } catch(e){}
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-title" id="cta-title">Quer saber quanto vale MESMO a sua casa?</div>
+    <div class="cta-buttons">
+      <a id="btn-whatsapp" href="#" class="btn btn-whatsapp">Falar via WhatsApp</a>
+      <a id="btn-call" href="tel:+351916657767" class="btn btn-call">Ligar agora</a>
+      <a id="btn-instagram" href="https://www.instagram.com/adilsonreisagenteimobiliario/" class="btn btn-instagram" target="_blank">Ou no Instagram</a>
+    </div>
+  </div>
 
-  if(!dados || !dados.D){
-    window.location.replace('index.html');
-    return;
-  }
+  <script>
+    var PIXEL_ID = '';
+    var PIXEL_ATIVO = PIXEL_ID.indexOf('AQUI') === -1;
+    var CHAVE_CONSENTIMENTO = '_diag_adilson';
+    var CHAVE_SESSAO = 'diag_adilson_sessao';
+    var CHAVE_PV = '_pv_disparado';
 
-  // 3º só com dados válidos + consentimento -> carrega pixel + PageView, uma única vez
-  function temConsentimento(){
-    try { return localStorage.getItem(CHAVE_CONSENTIMENTO) === 'aceite'; }
-    catch(e){ return false; }
-  }
-  function jaContouPageView(){
-    try { return sessionStorage.getItem(CHAVE_PV) === '1'; }
-    catch(e){ return false; }
-  }
-  function marcarPageViewContado(){
-    try { sessionStorage.setItem(CHAVE_PV, '1'); } catch(e){}
-  }
+    function carregarPixel() {
+      if (!PIXEL_ATIVO || window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', PIXEL_ID);
 
-  if(PIXEL_ATIVO && temConsentimento() && !jaContouPageView()){
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', PIXEL_ID);
-    fbq('track', 'PageView');
-    // 4º NUNCA disparar 'Lead' aqui
-    marcarPageViewContado();
-  }
+      if (!sessionStorage.getItem(CHAVE_PV)) {
+        fbq('track','PageView');
+        try { sessionStorage.setItem(CHAVE_PV, '1'); } catch(e) {}
+      }
+    }
 
-  var A = dados.A;
-  var D = dados.D;
+    function temConsentimento() {
+      try { return localStorage.getItem(CHAVE_CONSENTIMENTO) === 'aceite'; }
+      catch(e) { return false; }
+    }
 
-  document.getElementById('conteudo').style.display = 'block';
+    let sessao = null;
+    try {
+      const dados = sessionStorage.getItem(CHAVE_SESSAO);
+      if (dados) sessao = JSON.parse(dados);
+    } catch(e) {}
 
-  var primeiroNome = (A.nome||'').trim().split(/\s+/)[0] || '';
-  document.getElementById('rotuloNome').textContent = 'O seu diagnóstico' + (primeiroNome ? ' · ' + primeiroNome : '');
-  document.getElementById('tempoEstimado').textContent = D.tempoEstimado;
-  document.getElementById('notaTempo').textContent = D.notaTempo;
+    if (!sessao || !sessao.D) {
+      window.location.replace('index.html');
+    } else {
+      if (temConsentimento()) {
+        carregarPixel();
+      }
 
-  function corPorValor(v){
-    if(v >= 70) return 'cor-verde';
-    if(v >= 45) return 'cor-terracota';
-    return 'cor-vermelho';
-  }
+      const D = sessao.D;
+      const A = sessao.A;
 
-  function animarEixo(idBarra, idValor, valor){
-    document.getElementById(idValor).textContent = valor + '%';
-    var barra = document.getElementById(idBarra);
-    barra.classList.add(corPorValor(valor));
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        barra.style.width = valor + '%';
+      document.getElementById('tempoEstimado').textContent = D.tempo_estimado;
+      document.getElementById('mensagem').textContent = D.mensagem;
+
+      const cores = {
+        doc: D.score_documentacao >= 70 ? 'verde' : D.score_documentacao >= 45 ? 'terracota' : 'vermelho',
+        preco: D.score_preco >= 70 ? 'verde' : D.score_preco >= 45 ? 'terracota' : 'vermelho',
+        estado: D.score_estado >= 70 ? 'verde' : D.score_estado >= 45 ? 'terracota' : 'vermelho'
+      };
+
+      document.getElementById('doc-fill').classList.add(cores.doc);
+      document.getElementById('preco-fill').classList.add(cores.preco);
+      document.getElementById('estado-fill').classList.add(cores.estado);
+
+      document.getElementById('doc-score').textContent = D.score_documentacao;
+      document.getElementById('preco-score').textContent = D.score_preco;
+      document.getElementById('estado-score').textContent = D.score_estado;
+
+      setTimeout(() => {
+        document.getElementById('doc-fill').style.width = D.score_documentacao + '%';
+        document.getElementById('preco-fill').style.width = D.score_preco + '%';
+        document.getElementById('estado-fill').style.width = D.score_estado + '%';
+      }, 100);
+
+      const docsTem = A.documentos_que_tem || [];
+      const docs = [
+        { id: 'caderneta', nome: 'Caderneta predial', tem: docsTem.includes('Caderneta predial') },
+        { id: 'certidao', nome: 'Certidão permanente do registo', tem: docsTem.includes('Certidão permanente do registo') },
+        { id: 'licenca', nome: 'Licença de utilização', tem: docsTem.includes('Licença de utilização') },
+        { id: 'energetico', nome: 'Certificado energético', tem: docsTem.includes('Certificado energético'), bloqueia: true }
+      ];
+
+      let emFalta = 0;
+      docs.forEach(doc => {
+        const icon = document.getElementById('icon-' + doc.id);
+        if (!doc.tem) {
+          icon.textContent = '✕';
+          icon.parentElement.parentElement.style.opacity = '0.6';
+          emFalta++;
+          if (doc.bloqueia) {
+            document.getElementById('badge-energetico').style.display = 'inline-block';
+          }
+        }
       });
-    });
-  }
-  animarEixo('barraDoc','valDoc', D.scoreDocumentacao);
-  animarEixo('barraPreco','valPreco', D.scorePreco);
-  animarEixo('barraEstado','valEstado', D.scoreEstado);
 
-  // ---- Checklist de documentos ----
-  var documentosBase = [
-    {nome:'Caderneta predial', onde:'Pede-se online no Portal das Finanças.'},
-    {nome:'Certidão permanente do registo', onde:'Pede-se online na Conservatória do Registo Predial.'},
-    {nome:'Licença de utilização', onde:'Pede-se na Câmara Municipal da área do imóvel.'},
-    {nome:'Certificado energético', onde:'Emitido por um perito qualificado (ADENE).', bloqueia:true}
-  ];
-  var listaDocumentos = document.getElementById('listaDocumentos');
-  var faltamCount = 0;
-  documentosBase.forEach(function(docItem){
-    var tem = A.documentos.indexOf(docItem.nome) !== -1;
-    if(!tem) faltamCount++;
-    var linha = document.createElement('div');
-    linha.className = 'doc-linha';
-    linha.innerHTML =
-      '<div class="doc-icone ' + (tem?'doc-ok':'doc-falta') + '">' + (tem?'✓':'✕') + '</div>' +
-      '<div>' +
-        '<div class="doc-nome">' + docItem.nome + '</div>' +
-        '<div class="doc-onde">' + docItem.onde + '</div>' +
-        (!tem && docItem.bloqueia ? '<div class="doc-tag">BLOQUEIA O ANÚNCIO</div>' : '') +
-      '</div>';
-    listaDocumentos.appendChild(linha);
-  });
-  document.getElementById('subtituloDocs').textContent =
-    faltamCount === 0 ? 'Tem tudo.' : ('Faltam-lhe ' + faltamCount + ' documento' + (faltamCount>1?'s':'') + '.');
+      if (emFalta === 0) {
+        document.getElementById('checklist-summary').textContent = 'Tem tudo.';
+      } else if (emFalta === 1) {
+        document.getElementById('checklist-summary').textContent = 'Falta-lhe 1 documento.';
+      } else {
+        document.getElementById('checklist-summary').textContent = 'Faltam-lhe ' + emFalta + ' documentos.';
+      }
 
-  // ---- Travões ----
-  var listaTravoes = document.getElementById('listaTravoes');
-  if(!D.travoes || D.travoes.length === 0){
-    var caixa = document.createElement('div');
-    caixa.className = 'caixa-verde';
-    caixa.textContent = 'Não identificámos travões críticos.';
-    listaTravoes.appendChild(caixa);
-  } else {
-    D.travoes.forEach(function(trav, i){
-      var el = document.createElement('div');
-      el.className = 'travao';
-      el.innerHTML =
-        '<div class="travao-num">' + (i+1) + '</div>' +
-        '<div><div class="travao-titulo">' + trav.t + '</div><div class="travao-texto">' + trav.d + '</div></div>';
-      listaTravoes.appendChild(el);
-    });
-  }
+      const travoes = D.travoes || [];
+      const travoesContainer = document.getElementById('travoes-container');
+      if (travoes.length === 0) {
+        travoesContainer.innerHTML = '<div class="no-travoes">Não identificámos travões críticos.</div>';
+      } else {
+        travoesContainer.innerHTML = travoes.map((t, i) => {
+          const parts = t.split(' → ');
+          const titulo = parts[0];
+          const descricao = parts[1] || '';
+          return `
+            <div class="travao">
+              <div class="travao-number">${i + 1}</div>
+              <div class="travao-title">${titulo}</div>
+              ${descricao ? `<div class="travao-desc">${descricao}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
 
-  // ---- Próximos passos ----
-  var listaPassos = document.getElementById('listaPassos');
-  (D.passos||[]).forEach(function(p, i){
-    var el = document.createElement('div');
-    el.className = 'passo-item';
-    el.innerHTML = '<div class="passo-num">' + (i+1) + '</div><div class="passo-texto">' + p + '</div>';
-    listaPassos.appendChild(el);
-  });
+      const passos = [];
+      if (!docsTem.includes('Certificado energético')) {
+        passos.push({
+          titulo: 'Obter Certificado Energético',
+          descricao: 'É obrigatório por lei. Contacte um perito certificado — leva ~2-3 semanas.'
+        });
+      }
+      if (A.acordo_venda === 'Ainda não há acordo entre todos' || A.acordo_venda === 'Não sei / ainda não falámos') {
+        passos.push({
+          titulo: 'Reunir com os outros proprietários',
+          descricao: 'Definir e documentar o acordo de venda antes de avançar qualquer ação.'
+        });
+      }
+      if (D.score_preco < 60) {
+        passos.push({
+          titulo: 'Fazer uma avaliação profissional',
+          descricao: 'Âncora o preço em dados reais de mercado — invalida suposições emocionais.'
+        });
+      }
+      if (A.ocupacao === 'Está arrendado a inquilinos') {
+        passos.push({
+          titulo: 'Estratégia com o inquilino',
+          descricao: 'Negocie os termos: saída, continuação ou venda com inquilino incluído.'
+        });
+      }
+      if (passos.length < 4) {
+        passos.push({
+          titulo: 'Preparar a casa para visitas',
+          descricao: 'Limpeza, arrumação, iluminação e removers de odores pessoais aumentam propostas.'
+        });
+      }
 
-  // ---- CTA com WhatsApp pré-preenchido ----
-  var quer = A.marcarAvaliacao === 'Sim, quero marcar';
-  if(quer){
-    document.getElementById('ctaTitulo').textContent = 'Ótimo — vamos tratar disso.';
-    document.getElementById('ctaTexto').textContent = 'Recebemos o seu pedido. Entramos em contacto consigo em até 48 horas.';
-  }
+      const passosContainer = document.getElementById('passos-container');
+      passosContainer.innerHTML = passos.slice(0, 4).map((p, i) => `
+        <div class="passo">
+          <div class="passo-number">${i + 1}</div>
+          <div class="passo-title">${p.titulo}</div>
+          <div class="passo-desc">${p.descricao}</div>
+        </div>
+      `).join('');
 
-  var mensagem = 'Olá, fiz o diagnóstico de venda e o resultado foi "' + D.tempoEstimado + '". ' +
-    'O meu imóvel é ' + (A.tipo||'—').toLowerCase() +
-    (A.tipologia ? ' (' + A.tipologia + ')' : '') +
-    ' em ' + (A.localizacao||'—') + '. Gostava de perceber os próximos passos.';
-  var linkWhats = 'https://api.whatsapp.com/send/?phone=351916657767&text=' + encodeURIComponent(mensagem) + '&type=phone_number&app_absent=0';
-  document.getElementById('linkWhats').href = linkWhats;
+      const whatsappMsg = `Olá, realizei o simulador de diagnóstico e obtive: ${D.tempo_estimado} para vender um ${A.tipo} (${A.tipologia || 'N/A'}, ${A.imovel_area}m²) em ${A.imovel_localizacao}. Gostaria de uma avaliação.`;
+      document.getElementById('btn-whatsapp').href = 'https://api.whatsapp.com/send/?phone=351916657767&text=' + encodeURIComponent(whatsappMsg) + '&type=phone_number&app_absent=0';
 
-})();
-</script>
+      if (A.quer_avaliacao === 'Sim, quero marcar') {
+        document.getElementById('cta-title').textContent = 'Vamos marcar a sua avaliação?';
+        document.getElementById('btn-whatsapp').textContent = 'Agendar por WhatsApp';
+      }
+    }
+  </script>
+
 </body>
 </html>
