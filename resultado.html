@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seu Diagnóstico — Adilson Reis</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', sans-serif;
-      color: #1e2228;
+      color: #111111;
       background: #ffffff;
       line-height: 1.6;
     }
@@ -19,153 +19,170 @@
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 40px 20px;
+      padding: 60px 20px;
     }
 
     /* HEADER */
     .header {
-      background: #043c85;
+      background: #0e2348;
       color: white;
-      padding: 60px 40px;
+      padding: 80px 40px;
       text-align: center;
-      margin: -40px -20px 40px -20px;
+      margin: -60px -20px 60px -20px;
       border-radius: 0;
     }
 
     @media (max-width: 600px) {
       .header {
-        padding: 40px 20px;
-        margin: -40px -20px 40px -20px;
+        padding: 60px 20px;
+        margin: -60px -20px 60px -20px;
       }
     }
 
     .header-label {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      opacity: 0.9;
-      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+      margin-bottom: 20px;
     }
 
     .header-time {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 8vw, 64px);
-      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(48px, 10vw, 72px);
+      font-weight: 500;
       line-height: 1.1;
       margin-bottom: 16px;
     }
 
     .header-message {
-      font-size: 16px;
-      opacity: 0.95;
-      line-height: 1.5;
-      margin-bottom: 20px;
+      font-size: 17px;
+      opacity: 0.9;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      font-weight: 400;
     }
 
     .header-disclaimer {
       font-size: 12px;
       opacity: 0.8;
       font-style: italic;
+      font-weight: 400;
     }
 
     /* SECTION */
     .section {
-      margin-bottom: 48px;
+      margin-bottom: 100px;
     }
 
     .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 28px;
-      font-weight: 600;
-      margin-bottom: 24px;
-      color: #1e2228;
+      font-family: 'Inter', sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 40px;
+      color: #0e2348;
+      letter-spacing: -0.01em;
     }
 
     /* EIXOS */
     .eixos-grid {
       display: grid;
-      gap: 24px;
-      margin-bottom: 32px;
+      gap: 32px;
+      margin-bottom: 40px;
     }
 
     .eixo {
-      padding: 24px;
-      background: #f8fafc;
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
+      padding: 32px;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #ececec;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: all 0.3s;
+    }
+
+    .eixo:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
     }
 
     .eixo-label {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #4a5568;
+      letter-spacing: 0.08em;
+      color: #707070;
       margin-bottom: 12px;
     }
 
     .eixo-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: #1e2228;
-      margin-bottom: 16px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #0e2348;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
     }
 
     .eixo-bar {
       width: 100%;
-      height: 12px;
-      background: #e2e8f0;
-      border-radius: 6px;
+      height: 4px;
+      background: #ececec;
+      border-radius: 2px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .eixo-fill {
       height: 100%;
       transition: width 1.1s ease-out;
-      border-radius: 6px;
+      border-radius: 2px;
     }
 
-    .eixo-fill.verde { background: #16a34a; }
-    .eixo-fill.terracota { background: #d97706; }
-    .eixo-fill.vermelho { background: #dc2626; }
+    .eixo-fill.verde { background: #10b981; }
+    .eixo-fill.terracota { background: #f97316; }
+    .eixo-fill.vermelho { background: #ef4444; }
 
     .eixo-percent {
-      font-size: 18px;
-      font-weight: 700;
-      color: #1e2228;
+      font-size: 24px;
+      font-weight: 600;
+      color: #0e2348;
     }
 
     .eixo-description {
       font-size: 13px;
-      color: #4a5568;
-      margin-top: 12px;
-      line-height: 1.5;
+      color: #707070;
+      margin-top: 14px;
+      line-height: 1.6;
+      font-weight: 400;
     }
 
     /* CHECKLIST */
     .checklist {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
     .checklist-item {
       display: flex;
-      gap: 12px;
-      padding: 16px;
+      gap: 16px;
+      padding: 18px 20px;
       background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border: 1px solid #ececec;
+      border-radius: 12px;
       align-items: flex-start;
+      transition: all 0.3s;
+    }
+
+    .checklist-item:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
 
     .checklist-icon {
-      font-size: 20px;
+      font-size: 18px;
       min-width: 24px;
       text-align: center;
       margin-top: 2px;
+      color: #0e2348;
     }
 
     .checklist-content {
@@ -173,36 +190,39 @@
     }
 
     .checklist-title {
-      font-weight: 600;
-      color: #1e2228;
+      font-weight: 500;
+      color: #0e2348;
       margin-bottom: 4px;
+      font-size: 15px;
     }
 
     .checklist-desc {
       font-size: 13px;
-      color: #4a5568;
-      line-height: 1.4;
+      color: #707070;
+      line-height: 1.5;
+      font-weight: 400;
     }
 
     .checklist-badge {
       display: inline-block;
-      background: #dc2626;
+      background: #ef4444;
       color: white;
       font-size: 10px;
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 4px;
-      margin-top: 6px;
+      margin-top: 8px;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .checklist-summary {
       font-size: 14px;
-      font-weight: 600;
-      color: #043c85;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid #e2e8f0;
+      font-weight: 500;
+      color: #0e2348;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #ececec;
     }
 
     /* TRAVÕES */
@@ -213,49 +233,55 @@
     }
 
     .travao {
-      padding: 20px;
+      padding: 24px;
       background: white;
-      border-left: 4px solid #dc2626;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-left: 3px solid #ef4444;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: all 0.3s;
+    }
+
+    .travao:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
     }
 
     .travao-number {
-      display: inline-block;
-      background: #dc2626;
-      color: white;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 12px;
+      background: #ef4444;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 600;
+      font-size: 13px;
       margin-bottom: 12px;
     }
 
     .travao-title {
-      font-weight: 600;
-      color: #1e2228;
+      font-weight: 500;
+      color: #0e2348;
       font-size: 15px;
+      margin-bottom: 6px;
     }
 
     .travao-desc {
       font-size: 13px;
-      color: #4a5568;
-      margin-top: 8px;
-      line-height: 1.5;
+      color: #707070;
+      line-height: 1.6;
+      font-weight: 400;
     }
 
     .no-travoes {
-      padding: 24px;
+      padding: 28px;
       background: #f0fdf4;
-      border-left: 4px solid #16a34a;
-      border-radius: 8px;
-      color: #16a34a;
-      font-weight: 600;
+      border-left: 3px solid #10b981;
+      border-radius: 12px;
+      color: #10b981;
+      font-weight: 500;
       text-align: center;
+      font-size: 15px;
     }
 
     /* PRÓXIMOS PASSOS */
@@ -265,63 +291,70 @@
     }
 
     .passo {
-      padding: 20px;
-      background: #e8f0fa;
-      border: 1px solid #043c85;
-      border-radius: 10px;
+      padding: 24px;
+      background: white;
+      border: 1px solid #ececec;
+      border-left: 3px solid #0e2348;
+      border-radius: 12px;
+      transition: all 0.3s;
+    }
+
+    .passo:hover {
+      box-shadow: 0 2px 8px rgba(14,35,72,0.08);
     }
 
     .passo-number {
-      display: inline-block;
-      background: #043c85;
-      color: white;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 12px;
+      background: #0e2348;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 600;
+      font-size: 13px;
       margin-bottom: 12px;
     }
 
     .passo-title {
-      font-weight: 600;
-      color: #1e2228;
+      font-weight: 500;
+      color: #0e2348;
       font-size: 15px;
+      margin-bottom: 6px;
     }
 
     .passo-desc {
       font-size: 13px;
-      color: #4a5568;
-      margin-top: 8px;
-      line-height: 1.5;
+      color: #707070;
+      line-height: 1.6;
+      font-weight: 400;
     }
 
     /* CTA */
     .cta-section {
-      background: #043c85;
+      background: #0e2348;
       color: white;
-      padding: 60px 40px;
+      padding: 80px 40px;
       text-align: center;
-      margin: 60px -40px 0 -40px;
+      margin: 80px -20px 0 -20px;
       border-radius: 0;
     }
 
     @media (max-width: 600px) {
       .cta-section {
-        padding: 40px 20px;
-        margin: 40px -20px 0 -20px;
+        padding: 60px 20px;
+        margin: 60px -20px 0 -20px;
       }
     }
 
     .cta-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(24px, 6vw, 36px);
-      font-weight: 600;
-      margin-bottom: 32px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(28px, 7vw, 40px);
+      font-weight: 500;
+      margin-bottom: 40px;
       line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
     .cta-buttons {
@@ -339,62 +372,68 @@
     }
 
     .btn {
-      padding: 14px 28px;
-      border-radius: 10px;
+      padding: 16px 36px;
+      border-radius: 50px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
       border: none;
       cursor: pointer;
       transition: all 0.3s;
       display: inline-block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
 
     .btn-whatsapp {
-      background: #16a34a;
+      background: #10b981;
       color: white;
     }
 
     .btn-whatsapp:hover {
-      background: #15803d;
+      background: #059669;
+      box-shadow: 0 4px 16px rgba(16,185,129,0.3);
     }
 
     .btn-call {
       background: transparent;
       color: white;
-      border: 2px solid white;
+      border: 1.5px solid white;
+      box-shadow: none;
     }
 
     .btn-call:hover {
       background: rgba(255,255,255,0.1);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
 
     .btn-instagram {
-      font-size: 12px;
+      font-size: 13px;
       color: white;
       text-decoration: underline;
       background: transparent;
       border: none;
-      padding: 8px 0;
+      padding: 12px 0;
       margin-top: 8px;
+      box-shadow: none;
+      font-weight: 400;
     }
 
     .btn-instagram:hover {
-      opacity: 0.8;
+      opacity: 0.9;
     }
 
     /* RESPONSIVE */
     @media (max-width: 600px) {
       .container {
-        padding: 20px;
+        padding: 40px;
       }
 
       .section {
-        margin-bottom: 32px;
+        margin-bottom: 60px;
       }
 
       .section-title {
-        font-size: 22px;
+        font-size: 26px;
       }
     }
   </style>
