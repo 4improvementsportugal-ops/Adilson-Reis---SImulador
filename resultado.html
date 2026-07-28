@@ -460,17 +460,17 @@
             <div class="eixo-fill" id="doc-fill" style="width: 0%"></div>
           </div>
           <div class="eixo-percent"><span id="doc-score">75</span>%</div>
-          <div class="eixo-description">Mede se tem os documentos necessários e se há encargos ou questões de titularidade.</div>
+          <div class="eixo-description">Mede se tem os documentos obrigatórios reunidos e se existem encargos sobre o imóvel.</div>
         </div>
 
         <div class="eixo">
           <div class="eixo-label">Eixo 2</div>
-          <div class="eixo-title">Preço vs. Mercado</div>
+          <div class="eixo-title">Urgência e Contexto</div>
           <div class="eixo-bar">
-            <div class="eixo-fill" id="preco-fill" style="width: 0%"></div>
+            <div class="eixo-fill" id="urgencia-fill" style="width: 0%"></div>
           </div>
-          <div class="eixo-percent"><span id="preco-score">68</span>%</div>
-          <div class="eixo-description">Avalia se o valor pretendido é realista e se tem margem de negociação.</div>
+          <div class="eixo-percent"><span id="urgencia-score">68</span>%</div>
+          <div class="eixo-description">Mede o quanto a sua situação empurra a venda para a frente: o motivo, o prazo e a forma como o imóvel está hoje no mercado.</div>
         </div>
 
         <div class="eixo">
@@ -552,7 +552,7 @@
 
   <script>
     var PIXEL_ID = '';
-    var PIXEL_ATIVO = PIXEL_ID.indexOf('AQUI') === -1;
+    var PIXEL_ATIVO = !!PIXEL_ID && PIXEL_ID.indexOf('AQUI') === -1;
     var CHAVE_CONSENTIMENTO = '_diag_adilson';
     var CHAVE_SESSAO = 'diag_adilson_sessao';
     var CHAVE_PV = '_pv_disparado';
@@ -598,21 +598,21 @@
 
       const cores = {
         doc: D.score_documentacao >= 70 ? 'verde' : D.score_documentacao >= 45 ? 'terracota' : 'vermelho',
-        preco: D.score_preco >= 70 ? 'verde' : D.score_preco >= 45 ? 'terracota' : 'vermelho',
+        urgencia: D.score_urgencia >= 70 ? 'verde' : D.score_urgencia >= 45 ? 'terracota' : 'vermelho',
         estado: D.score_estado >= 70 ? 'verde' : D.score_estado >= 45 ? 'terracota' : 'vermelho'
       };
 
       document.getElementById('doc-fill').classList.add(cores.doc);
-      document.getElementById('preco-fill').classList.add(cores.preco);
+      document.getElementById('urgencia-fill').classList.add(cores.urgencia);
       document.getElementById('estado-fill').classList.add(cores.estado);
 
       document.getElementById('doc-score').textContent = D.score_documentacao;
-      document.getElementById('preco-score').textContent = D.score_preco;
+      document.getElementById('urgencia-score').textContent = D.score_urgencia;
       document.getElementById('estado-score').textContent = D.score_estado;
 
       setTimeout(() => {
         document.getElementById('doc-fill').style.width = D.score_documentacao + '%';
-        document.getElementById('preco-fill').style.width = D.score_preco + '%';
+        document.getElementById('urgencia-fill').style.width = D.score_urgencia + '%';
         document.getElementById('estado-fill').style.width = D.score_estado + '%';
       }, 100);
 
@@ -671,16 +671,16 @@
           descricao: 'É obrigatório por lei. Contacte um perito certificado — leva ~2-3 semanas.'
         });
       }
-      if (A.acordo_venda === 'Ainda não há acordo entre todos' || A.acordo_venda === 'Não sei / ainda não falámos') {
+      if (A.encargos === 'Penhora ou processo judicial' || A.encargos === 'Usufruto') {
         passos.push({
-          titulo: 'Reunir com os outros proprietários',
-          descricao: 'Definir e documentar o acordo de venda antes de avançar qualquer ação.'
+          titulo: 'Resolver o encargo sobre o imóvel',
+          descricao: 'Trate disto antes de anunciar: sem o encargo levantado, a escritura não avança.'
         });
       }
-      if (D.score_preco < 60) {
+      if (D.documentos_em_falta && D.documentos_em_falta.length >= 2) {
         passos.push({
-          titulo: 'Fazer uma avaliação profissional',
-          descricao: 'Âncora o preço em dados reais de mercado — invalida suposições emocionais.'
+          titulo: 'Reunir os documentos em falta',
+          descricao: 'Peça-os já em paralelo — juntos levam semanas, e sem eles não se marca escritura.'
         });
       }
       if (A.ocupacao === 'Está arrendado a inquilinos') {
@@ -689,10 +689,20 @@
           descricao: 'Negocie os termos: saída, continuação ou venda com inquilino incluído.'
         });
       }
+      if (A.ja_no_mercado === 'Sim, com agência em exclusivo') {
+        passos.push({
+          titulo: 'Rever o contrato de exclusividade',
+          descricao: 'Confirme a data de fim e o pré-aviso antes de definir qualquer nova estratégia.'
+        });
+      }
+      passos.push({
+        titulo: 'Fazer uma avaliação profissional',
+        descricao: 'Ancora o preço em dados reais de mercado — é o que separa uma venda rápida de meses parados.'
+      });
       if (passos.length < 4) {
         passos.push({
           titulo: 'Preparar a casa para visitas',
-          descricao: 'Limpeza, arrumação, iluminação e removers de odores pessoais aumentam propostas.'
+          descricao: 'Limpeza, arrumação, iluminação e remoção de odores pessoais aumentam propostas.'
         });
       }
 
@@ -705,7 +715,8 @@
         </div>
       `).join('');
 
-      const whatsappMsg = `Olá, realizei o simulador de diagnóstico e obtive: ${D.tempo_estimado} para vender um ${A.tipo} (${A.tipologia || 'N/A'}, ${A.imovel_area}m²) em ${A.imovel_localizacao}. Gostaria de uma avaliação.`;
+      const descricaoImovel = A.tipologia ? `${A.tipo} ${A.tipologia}` : A.tipo;
+      const whatsappMsg = `Olá, realizei o simulador de diagnóstico e obtive: ${D.tempo_estimado} para vender um ${descricaoImovel} em ${A.imovel_localizacao}. Gostaria de uma avaliação.`;
       document.getElementById('btn-whatsapp').href = 'https://api.whatsapp.com/send/?phone=351916657767&text=' + encodeURIComponent(whatsappMsg) + '&type=phone_number&app_absent=0';
 
       if (A.quer_avaliacao === 'Sim, quero marcar') {

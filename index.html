@@ -763,62 +763,42 @@
       <div class="quiz-step" id="step1" style="display: block;">
         <div class="progress-header">
           <div class="progress-counter">PASSO 1 DE 5</div>
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-fill" style="width: 20%;"></div>
           </div>
         </div>
         <h2>Comecemos pelo imóvel</h2>
 
         <div class="question" id="q-tipo">
-          <label class="question-label">Tipo de imóvel</label>
-          <div class="grid-options" style="grid-template-columns: repeat(2, 1fr);">
-            <button class="option-btn" onclick="selecionarOpcao('tipo', 'Apartamento', this)">Apartamento</button>
-            <button class="option-btn" onclick="selecionarOpcao('tipo', 'Moradia', this)">Moradia</button>
-            <button class="option-btn" onclick="selecionarOpcao('tipo', 'Terreno', this)">Terreno</button>
-            <button class="option-btn" onclick="selecionarOpcao('tipo', 'Outro', this)">Outro</button>
+          <label class="question-label" id="lbl-tipo">Que tipo de imóvel pretende vender?</label>
+          <div class="grid-options" style="grid-template-columns: repeat(2, 1fr);" role="group" aria-labelledby="lbl-tipo">
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipo', 'Apartamento', this)">Apartamento</button>
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipo', 'Moradia', this)">Moradia</button>
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipo', 'Terreno', this)">Terreno</button>
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipo', 'Outro', this)">Outro</button>
           </div>
           <div class="question-error">Por favor, selecione um tipo</div>
         </div>
 
         <div class="question" id="q-tipologia">
-          <label class="question-label">Tipologia</label>
-          <div class="grid-options" style="grid-template-columns: repeat(4, 1fr);">
-            <button class="option-btn" onclick="selecionarOpcao('tipologia', 'T0/T1', this)">T0/T1</button>
-            <button class="option-btn" onclick="selecionarOpcao('tipologia', 'T2', this)">T2</button>
-            <button class="option-btn" onclick="selecionarOpcao('tipologia', 'T3', this)">T3</button>
-            <button class="option-btn" onclick="selecionarOpcao('tipologia', 'T4+', this)">T4+</button>
+          <label class="question-label" id="lbl-tipologia">Tipologia</label>
+          <div class="grid-options" style="grid-template-columns: repeat(4, 1fr);" role="group" aria-labelledby="lbl-tipologia">
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipologia', 'T0/T1', this)">T0/T1</button>
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipologia', 'T2', this)">T2</button>
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipologia', 'T3', this)">T3</button>
+            <button type="button" class="option-btn" onclick="selecionarOpcao('tipologia', 'T4+', this)">T4+</button>
           </div>
           <div class="question-error">Por favor, selecione uma tipologia</div>
         </div>
 
         <div class="question">
-          <label class="question-label">Área aproximada (m²)</label>
-          <input type="number" id="area" placeholder="Ex: 85" min="10" max="5000">
-          <div class="question-error">Área deve ser entre 10 e 5000 m²</div>
-        </div>
-
-        <div class="question">
-          <label class="question-label">Localização (concelho e freguesia)</label>
+          <label class="question-label" for="localizacao">Localização (concelho e freguesia)</label>
           <input type="text" id="localizacao" placeholder="Ex: Lisboa, Alcântara">
           <div class="question-error">Por favor, indique a localização</div>
         </div>
 
-        <div class="question">
-          <label class="question-label">Ano de construção</label>
-          <select id="ano">
-            <option value="">Selecione...</option>
-            <option value="Antes de 1980">Antes de 1980</option>
-            <option value="1980–2000">1980–2000</option>
-            <option value="2001–2015">2001–2015</option>
-            <option value="Depois de 2015">Depois de 2015</option>
-            <option value="Não sei ao certo">Não sei ao certo</option>
-          </select>
-          <div class="question-error">Por favor, selecione um período</div>
-        </div>
-
         <div class="quiz-buttons">
-          <button class="btn-secondary" onclick="proximoPasso(1)">Cancelar</button>
-          <button class="btn-primary" onclick="validarPasso(1)">Continuar</button>
+          <button type="button" class="btn-primary" onclick="validarPasso(1)">Continuar</button>
         </div>
       </div>
 
@@ -826,71 +806,29 @@
       <div class="quiz-step" id="step2" style="display: none;">
         <div class="progress-header">
           <div class="progress-counter">PASSO 2 DE 5</div>
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-fill" style="width: 40%;"></div>
           </div>
         </div>
-        <h2>Quem é o dono e o que já tem em mãos</h2>
+        <h2>O que já tem em mãos</h2>
 
         <div class="question">
-          <label class="question-label">Proprietário</label>
-          <div class="list-options">
+          <label class="question-label" id="lbl-documentos">Que documentos já tem? (selecione todos)</label>
+          <div class="list-options" role="group" aria-labelledby="lbl-documentos">
             <label class="option-label">
-              <input type="radio" name="proprietario" value="Só eu" onchange="atualizarCondicional()">
-              <span>Só eu</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="proprietario" value="Eu e o meu cônjuge" onchange="atualizarCondicional()">
-              <span>Eu e o meu cônjuge</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="proprietario" value="É uma herança ou partilha" onchange="atualizarCondicional()">
-              <span>É uma herança ou partilha</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="proprietario" value="Vários proprietários" onchange="atualizarCondicional()">
-              <span>Vários proprietários</span>
-            </label>
-          </div>
-          <div class="question-error">Por favor, selecione uma opção</div>
-        </div>
-
-        <div class="question" id="q-acordo" class="hidden">
-          <label class="question-label">Estão todos de acordo em vender?</label>
-          <div class="list-options">
-            <label class="option-label">
-              <input type="radio" name="acordo" value="Sim, está tudo acordado">
-              <span>Sim, está tudo acordado</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="acordo" value="Ainda não há acordo entre todos">
-              <span>Ainda não há acordo entre todos</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="acordo" value="Não sei / ainda não falámos">
-              <span>Não sei / ainda não falámos</span>
-            </label>
-          </div>
-          <div class="question-error">Por favor, selecione uma opção</div>
-        </div>
-
-        <div class="question">
-          <label class="question-label">Que documentos já tem?</label>
-          <div class="list-options">
-            <label class="option-label">
-              <input type="checkbox" name="documentos" value="Caderneta predial">
+              <input type="checkbox" name="documentos" value="Caderneta predial" onchange="limparExclusivaDocumentos(this)">
               <span>Caderneta predial</span>
             </label>
             <label class="option-label">
-              <input type="checkbox" name="documentos" value="Certidão permanente do registo">
+              <input type="checkbox" name="documentos" value="Certidão permanente do registo" onchange="limparExclusivaDocumentos(this)">
               <span>Certidão permanente do registo</span>
             </label>
             <label class="option-label">
-              <input type="checkbox" name="documentos" value="Licença de utilização">
+              <input type="checkbox" name="documentos" value="Licença de utilização" onchange="limparExclusivaDocumentos(this)">
               <span>Licença de utilização</span>
             </label>
             <label class="option-label">
-              <input type="checkbox" name="documentos" value="Certificado energético">
+              <input type="checkbox" name="documentos" value="Certificado energético" onchange="limparExclusivaDocumentos(this)">
               <span>Certificado energético</span>
             </label>
             <label class="option-label">
@@ -902,8 +840,8 @@
         </div>
 
         <div class="question">
-          <label class="question-label">Encargos sobre o imóvel</label>
-          <div class="list-options">
+          <label class="question-label" id="lbl-encargos">O imóvel tem algum encargo?</label>
+          <div class="list-options" role="group" aria-labelledby="lbl-encargos">
             <label class="option-label">
               <input type="radio" name="encargos" value="Não, está livre">
               <span>Não, está livre</span>
@@ -929,8 +867,8 @@
         </div>
 
         <div class="quiz-buttons">
-          <button class="btn-secondary" onclick="proximoPasso(-1)">Voltar</button>
-          <button class="btn-primary" onclick="validarPasso(2)">Continuar</button>
+          <button type="button" class="btn-secondary" onclick="proximoPasso(-1)">Voltar</button>
+          <button type="button" class="btn-primary" onclick="validarPasso(2)">Continuar</button>
         </div>
       </div>
 
@@ -938,135 +876,15 @@
       <div class="quiz-step" id="step3" style="display: none;">
         <div class="progress-header">
           <div class="progress-counter">PASSO 3 DE 5</div>
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
             <div class="progress-fill" style="width: 60%;"></div>
-          </div>
-        </div>
-        <h2>O preço — e de onde vem esse número</h2>
-
-        <div class="question">
-          <label class="question-label">Valor pretendido</label>
-          <div class="list-options">
-            <label class="option-label">
-              <input type="radio" name="valor" value="Até 150.000 €">
-              <span>Até 150.000 €</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="valor" value="150–250k">
-              <span>150–250k</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="valor" value="250–400k">
-              <span>250–400k</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="valor" value="400–600k">
-              <span>400–600k</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="valor" value="Mais de 600.000 €">
-              <span>Mais de 600.000 €</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="valor" value="Ainda não defini">
-              <span>Ainda não defini</span>
-            </label>
-          </div>
-          <div class="question-error">Por favor, selecione um intervalo</div>
-        </div>
-
-        <div class="question">
-          <label class="question-label">Como chegou a esse valor?</label>
-          <div class="list-options">
-            <label class="option-label">
-              <input type="radio" name="origem_valor" value="Fiz uma avaliação profissional">
-              <span>Fiz uma avaliação profissional</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="origem_valor" value="Vi anúncios de casas parecidas">
-              <span>Vi anúncios de casas parecidas</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="origem_valor" value="É o valor de que preciso para os meus planos">
-              <span>É o valor de que preciso para os meus planos</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="origem_valor" value="Sinceramente, não faço ideia">
-              <span>Sinceramente, não faço ideia</span>
-            </label>
-          </div>
-          <div class="question-error">Por favor, selecione uma opção</div>
-        </div>
-
-        <div class="question">
-          <label class="question-label">Capital em dívida</label>
-          <div class="list-options">
-            <label class="option-label">
-              <input type="radio" name="capital_divida" value="Não tenho crédito — está pago">
-              <span>Não tenho crédito — está pago</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="capital_divida" value="Menos de 50k">
-              <span>Menos de 50k</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="capital_divida" value="50–100k">
-              <span>50–100k</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="capital_divida" value="100–200k">
-              <span>100–200k</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="capital_divida" value="Mais de 200k">
-              <span>Mais de 200k</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="capital_divida" value="Não sei">
-              <span>Não sei</span>
-            </label>
-          </div>
-          <div class="question-error">Por favor, selecione uma opção</div>
-        </div>
-
-        <div class="question">
-          <label class="question-label">Margem de negociação</label>
-          <div class="list-options">
-            <label class="option-label">
-              <input type="radio" name="flexibilidade_preco" value="Sim, tenho alguma margem">
-              <span>Sim, tenho alguma margem</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="flexibilidade_preco" value="Pouca — só para fechar negócio">
-              <span>Pouca — só para fechar negócio</span>
-            </label>
-            <label class="option-label">
-              <input type="radio" name="flexibilidade_preco" value="Nenhuma, é este valor">
-              <span>Nenhuma, é este valor</span>
-            </label>
-          </div>
-          <div class="question-error">Por favor, selecione uma opção</div>
-        </div>
-
-        <div class="quiz-buttons">
-          <button class="btn-secondary" onclick="proximoPasso(-1)">Voltar</button>
-          <button class="btn-primary" onclick="validarPasso(3)">Continuar</button>
-        </div>
-      </div>
-
-      <!-- PASSO 4 -->
-      <div class="quiz-step" id="step4" style="display: none;">
-        <div class="progress-header">
-          <div class="progress-counter">PASSO 4 DE 5</div>
-          <div class="progress-bar">
-            <div class="progress-fill" style="width: 80%;"></div>
           </div>
         </div>
         <h2>O seu contexto</h2>
 
         <div class="question">
-          <label class="question-label">Motivo da venda</label>
-          <div class="list-options">
+          <label class="question-label" id="lbl-motivo">Por que motivo pretende vender?</label>
+          <div class="list-options" role="group" aria-labelledby="lbl-motivo">
             <label class="option-label">
               <input type="radio" name="motivo_venda" value="Vou mudar de casa">
               <span>Vou mudar de casa</span>
@@ -1096,35 +914,51 @@
         </div>
 
         <div class="question">
-          <label class="question-label">Prazo desejado</label>
-          <div class="list-options">
+          <label class="question-label" id="lbl-urgencia">Com que urgência quer vender?</label>
+          <div class="list-options" role="group" aria-labelledby="lbl-urgencia">
             <label class="option-label">
-              <input type="radio" name="prazo_venda" value="O mais rápido possível" onchange="atualizarCondicional()">
+              <input type="radio" name="prazo_venda" value="O mais rápido possível">
               <span>O mais rápido possível</span>
             </label>
             <label class="option-label">
-              <input type="radio" name="prazo_venda" value="Até 3 meses" onchange="atualizarCondicional()">
+              <input type="radio" name="prazo_venda" value="Até 3 meses">
               <span>Até 3 meses</span>
             </label>
             <label class="option-label">
-              <input type="radio" name="prazo_venda" value="3 a 6 meses" onchange="atualizarCondicional()">
+              <input type="radio" name="prazo_venda" value="3 a 6 meses">
               <span>3 a 6 meses</span>
             </label>
             <label class="option-label">
-              <input type="radio" name="prazo_venda" value="Mais de 6 meses" onchange="atualizarCondicional()">
+              <input type="radio" name="prazo_venda" value="Mais de 6 meses">
               <span>Mais de 6 meses</span>
             </label>
             <label class="option-label">
-              <input type="radio" name="prazo_venda" value="Estou só a explorar a ideia" onchange="atualizarCondicional()">
+              <input type="radio" name="prazo_venda" value="Estou só a explorar a ideia">
               <span>Estou só a explorar a ideia</span>
             </label>
           </div>
           <div class="question-error">Por favor, selecione uma opção</div>
         </div>
 
+        <div class="quiz-buttons">
+          <button type="button" class="btn-secondary" onclick="proximoPasso(-1)">Voltar</button>
+          <button type="button" class="btn-primary" onclick="validarPasso(3)">Continuar</button>
+        </div>
+      </div>
+
+      <!-- PASSO 4 -->
+      <div class="quiz-step" id="step4" style="display: none;">
+        <div class="progress-header">
+          <div class="progress-counter">PASSO 4 DE 5</div>
+          <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+        <h2>A situação atual do imóvel</h2>
+
         <div class="question">
-          <label class="question-label">Ocupação atual</label>
-          <div class="list-options">
+          <label class="question-label" id="lbl-estado">Estado atual do imóvel</label>
+          <div class="list-options" role="group" aria-labelledby="lbl-estado">
             <label class="option-label">
               <input type="radio" name="ocupacao" value="Vivo lá">
               <span>Vivo lá</span>
@@ -1146,8 +980,8 @@
         </div>
 
         <div class="question">
-          <label class="question-label">Já está à venda?</label>
-          <div class="list-options">
+          <label class="question-label" id="lbl-mercado">Já está à venda?</label>
+          <div class="list-options" role="group" aria-labelledby="lbl-mercado">
             <label class="option-label">
               <input type="radio" name="ja_no_mercado" value="Não, ainda não" onchange="atualizarCondicional()">
               <span>Não, ainda não</span>
@@ -1168,8 +1002,8 @@
           <div class="question-error">Por favor, selecione uma opção</div>
         </div>
 
-        <div class="question" id="q-tempo-mercado" class="hidden">
-          <label class="question-label">Há quanto tempo está no mercado?</label>
+        <div class="question hidden" id="q-tempo-mercado">
+          <label class="question-label" for="tempo_no_mercado">Há quanto tempo está no mercado?</label>
           <select id="tempo_no_mercado">
             <option value="">Selecione...</option>
             <option value="&lt;1 mês">&lt;1 mês</option>
@@ -1181,8 +1015,8 @@
         </div>
 
         <div class="quiz-buttons">
-          <button class="btn-secondary" onclick="proximoPasso(-1)">Voltar</button>
-          <button class="btn-primary" onclick="validarPasso(4)">Continuar</button>
+          <button type="button" class="btn-secondary" onclick="proximoPasso(-1)">Voltar</button>
+          <button type="button" class="btn-primary" onclick="validarPasso(4)">Continuar</button>
         </div>
       </div>
 
@@ -1243,7 +1077,7 @@
 
         <div class="quiz-buttons">
           <button class="btn-secondary" onclick="proximoPasso(-1)">Voltar</button>
-          <button class="btn-primary" id="btnFinalizar" onclick="finalizar()">Ver o meu diagnóstico</button>
+          <button type="button" class="btn-primary" id="btnFinalizar" onclick="validarPasso(5)">Ver o meu diagnóstico</button>
         </div>
       </div>
 
@@ -1266,7 +1100,7 @@
   <!-- META PIXEL (carregado condicionalmente) -->
   <script>
     var PIXEL_ID = '';
-    var PIXEL_ATIVO = PIXEL_ID.indexOf('AQUI') === -1;
+    var PIXEL_ATIVO = !!PIXEL_ID && PIXEL_ID.indexOf('AQUI') === -1;
     var CHAVE_CONSENTIMENTO = '_diag_adilson';
     var CHAVE_SESSAO = 'diag_adilson_sessao';
 
@@ -1350,28 +1184,31 @@
       buttons.forEach(b => b.classList.remove('selected'));
       el.classList.add('selected');
       A[field] = value;
+      atualizarCondicional();
     }
 
     function atualizarCondicional() {
-      const tipo = document.querySelector('input[name="tipo"]:checked');
-      if (tipo && tipo.value === 'Terreno') {
-        document.getElementById('q-tipologia').classList.add('hidden');
+      // Tipologia: esconder e LIMPAR o valor quando o tipo e Terreno
+      const qTipologia = document.getElementById('q-tipologia');
+      if (A.tipo === 'Terreno') {
+        qTipologia.classList.add('hidden');
+        delete A.tipologia;
+        qTipologia.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        qTipologia.classList.remove('error');
       } else {
-        document.getElementById('q-tipologia').classList.remove('hidden');
+        qTipologia.classList.remove('hidden');
       }
 
-      const proprietario = document.querySelector('input[name="proprietario"]:checked');
-      if (proprietario && proprietario.value !== 'Só eu') {
-        document.getElementById('q-acordo').classList.remove('hidden');
-      } else {
-        document.getElementById('q-acordo').classList.add('hidden');
-      }
-
+      // Tempo no mercado: so quando ja esta a venda; limpa o valor ao esconder
       const jaNoMercado = document.querySelector('input[name="ja_no_mercado"]:checked');
+      const qTempo = document.getElementById('q-tempo-mercado');
       if (jaNoMercado && jaNoMercado.value !== 'Não, ainda não') {
-        document.getElementById('q-tempo-mercado').classList.remove('hidden');
+        qTempo.classList.remove('hidden');
       } else {
-        document.getElementById('q-tempo-mercado').classList.add('hidden');
+        qTempo.classList.add('hidden');
+        document.getElementById('tempo_no_mercado').value = '';
+        delete A.tempo_no_mercado;
+        qTempo.classList.remove('error');
       }
     }
 
@@ -1383,33 +1220,27 @@
       }
     }
 
+    function limparExclusivaDocumentos(el) {
+      if (el.checked) {
+        document.querySelectorAll('input[name="documentos"]').forEach(cb => {
+          if (cb.value === 'Nenhum destes / não sei') cb.checked = false;
+        });
+      }
+    }
+
     function validarPasso(n) {
       limparErros();
       let valido = true;
 
       if (n === 1) {
         if (!A.tipo) { marcarErro('q-tipo'); valido = false; }
-        if (!A.tipologia && A.tipo !== 'Terreno') { marcarErro('q-tipologia'); valido = false; }
-        const area = parseFloat(document.getElementById('area').value);
-        if (!area || area < 10 || area > 5000) { marcarErro(document.querySelector('input[id="area"]').closest('.question')); valido = false; }
+        if (A.tipo !== 'Terreno' && !A.tipologia) { marcarErro('q-tipologia'); valido = false; }
+
         const localizacao = document.getElementById('localizacao').value.trim();
-        if (!localizacao) { marcarErro(document.querySelector('input[id="localizacao"]').closest('.question')); valido = false; }
-        A.imovel_area = area;
+        if (!localizacao) { marcarErro(document.getElementById('localizacao').closest('.question')); valido = false; }
         A.imovel_localizacao = localizacao;
-        const ano = document.getElementById('ano').value;
-        if (!ano) { marcarErro(document.querySelector('select[id="ano"]').closest('.question')); valido = false; }
-        A.imovel_ano = ano;
+
       } else if (n === 2) {
-        const proprietario = document.querySelector('input[name="proprietario"]:checked');
-        if (!proprietario) { marcarErro(document.querySelector('input[name="proprietario"]').closest('.question')); valido = false; }
-        A.titularidade = proprietario?.value || '';
-
-        if (proprietario && proprietario.value !== 'Só eu') {
-          const acordo = document.querySelector('input[name="acordo"]:checked');
-          if (!acordo) { marcarErro('q-acordo'); valido = false; }
-          A.acordo_venda = acordo?.value || '';
-        }
-
         const docs = Array.from(document.querySelectorAll('input[name="documentos"]:checked')).map(cb => cb.value);
         if (docs.length === 0) { marcarErro(document.querySelector('input[name="documentos"]').closest('.question')); valido = false; }
         A.documentos_que_tem = docs;
@@ -1417,23 +1248,8 @@
         const encargos = document.querySelector('input[name="encargos"]:checked');
         if (!encargos) { marcarErro(document.querySelector('input[name="encargos"]').closest('.question')); valido = false; }
         A.encargos = encargos?.value || '';
+
       } else if (n === 3) {
-        const valor = document.querySelector('input[name="valor"]:checked');
-        if (!valor) { marcarErro(document.querySelector('input[name="valor"]').closest('.question')); valido = false; }
-        A.valor_pretendido = valor?.value || '';
-
-        const origem = document.querySelector('input[name="origem_valor"]:checked');
-        if (!origem) { marcarErro(document.querySelector('input[name="origem_valor"]').closest('.question')); valido = false; }
-        A.origem_do_valor = origem?.value || '';
-
-        const capital = document.querySelector('input[name="capital_divida"]:checked');
-        if (!capital) { marcarErro(document.querySelector('input[name="capital_divida"]').closest('.question')); valido = false; }
-        A.capital_em_divida = capital?.value || '';
-
-        const flex = document.querySelector('input[name="flexibilidade_preco"]:checked');
-        if (!flex) { marcarErro(document.querySelector('input[name="flexibilidade_preco"]').closest('.question')); valido = false; }
-        A.flexibilidade_preco = flex?.value || '';
-      } else if (n === 4) {
         const motivo = document.querySelector('input[name="motivo_venda"]:checked');
         if (!motivo) { marcarErro(document.querySelector('input[name="motivo_venda"]').closest('.question')); valido = false; }
         A.motivo_venda = motivo?.value || '';
@@ -1442,6 +1258,7 @@
         if (!prazo) { marcarErro(document.querySelector('input[name="prazo_venda"]').closest('.question')); valido = false; }
         A.prazo_venda = prazo?.value || '';
 
+      } else if (n === 4) {
         const ocupacao = document.querySelector('input[name="ocupacao"]:checked');
         if (!ocupacao) { marcarErro(document.querySelector('input[name="ocupacao"]').closest('.question')); valido = false; }
         A.ocupacao = ocupacao?.value || '';
@@ -1455,6 +1272,7 @@
           if (!tempoMercado) { marcarErro('q-tempo-mercado'); valido = false; }
           A.tempo_no_mercado = tempoMercado;
         }
+
       } else if (n === 5) {
         const nome = document.getElementById('nome').value.trim();
         if (nome.length < 3 || !nome.includes(' ')) { marcarErro(document.getElementById('nome').closest('.question')); valido = false; }
@@ -1496,6 +1314,7 @@
     }
 
     function diagnosticar() {
+      // ---- EIXO 1 · DOCUMENTACAO (parte de 100) ----
       let doc = 100;
       const docs_falta = ['Caderneta predial', 'Certidão permanente do registo', 'Licença de utilização', 'Certificado energético'].filter(d => !A.documentos_que_tem.includes(d));
 
@@ -1509,45 +1328,47 @@
       if (A.encargos === 'Usufruto') doc -= 20;
       if (A.encargos === 'Não sei') doc -= 10;
 
-      if (A.titularidade === 'É uma herança ou partilha') doc -= 15;
-      if (A.titularidade === 'Vários proprietários') doc -= 10;
-      if (A.acordo_venda === 'Ainda não há acordo entre todos') doc -= 20;
-      if (A.acordo_venda === 'Não sei / ainda não falámos') doc -= 15;
-
       doc = Math.max(0, Math.min(100, doc));
 
-      let preco = 0;
-      if (A.origem_do_valor === 'Fiz uma avaliação profissional') preco = 90;
-      else if (A.origem_do_valor === 'Vi anúncios de casas parecidas') preco = 68;
-      else if (A.origem_do_valor === 'É o valor de que preciso para os meus planos') preco = 32;
-      else if (A.origem_do_valor === 'Sinceramente, não faço ideia') preco = 45;
-      else preco = 50;
+      // ---- EIXO 2 · URGENCIA E CONTEXTO (base 70) ----
+      let urgencia = 70;
 
-      if (A.flexibilidade_preco === 'Sim, tenho alguma margem') preco += 10;
-      if (A.flexibilidade_preco === 'Nenhuma, é este valor') preco -= 15;
-      if (A.valor_pretendido === 'Ainda não defini') preco -= 8;
+      if (A.motivo_venda === 'Vou emigrar') urgencia += 12;
+      if (A.motivo_venda === 'Mudança de vida (trabalho, separação, família)') urgencia += 10;
+      if (A.motivo_venda === 'Vou mudar de casa') urgencia += 8;
+      if (A.motivo_venda === 'Recebi uma herança') urgencia += 4;
+      if (A.motivo_venda === 'Quero rentabilizar o investimento') urgencia -= 6;
 
-      if (A.tempo_no_mercado === '3–6 meses') preco -= 12;
-      if (A.tempo_no_mercado === 'Mais de 6 meses') preco -= 22;
+      if (A.prazo_venda === 'O mais rápido possível') urgencia += 15;
+      if (A.prazo_venda === 'Até 3 meses') urgencia += 12;
+      if (A.prazo_venda === '3 a 6 meses') urgencia += 4;
+      if (A.prazo_venda === 'Mais de 6 meses') urgencia -= 8;
+      if (A.prazo_venda === 'Estou só a explorar a ideia') urgencia -= 25;
 
-      preco = Math.max(0, Math.min(100, preco));
+      if (A.ja_no_mercado === 'Não, ainda não') urgencia += 5;
+      if (A.ja_no_mercado === 'Sim, por minha conta') urgencia += 2;
+      if (A.ja_no_mercado === 'Sim, com agência sem exclusivo') urgencia -= 2;
+      if (A.ja_no_mercado === 'Sim, com agência em exclusivo') urgencia -= 10;
 
+      if (A.tempo_no_mercado === '1–3 meses') urgencia -= 5;
+      if (A.tempo_no_mercado === '3–6 meses') urgencia -= 12;
+      if (A.tempo_no_mercado === 'Mais de 6 meses') urgencia -= 22;
+
+      urgencia = Math.max(0, Math.min(100, urgencia));
+
+      // ---- EIXO 3 · ESTADO E PRONTIDAO (base 78) ----
       let estado = 78;
       if (A.ocupacao === 'Está vazio') estado += 15;
       if (A.ocupacao === 'Vivo lá') estado += 5;
       if (A.ocupacao === 'Uso ocasional') estado += 5;
       if (A.ocupacao === 'Está arrendado a inquilinos') estado -= 30;
 
-      if (A.imovel_ano === 'Antes de 1980') estado -= 15;
-      if (A.imovel_ano === '1980–2000') estado -= 5;
-      if (A.imovel_ano === 'Depois de 2015') estado += 8;
-      if (A.imovel_ano === 'Não sei ao certo') estado -= 5;
-
       if (A.prazo_venda === 'Estou só a explorar a ideia') estado -= 10;
 
       estado = Math.max(0, Math.min(100, estado));
 
-      const global = doc * 0.35 + preco * 0.40 + estado * 0.25;
+      // ---- GLOBAL E JANELA DE TEMPO ----
+      const global = doc * 0.35 + urgencia * 0.40 + estado * 0.25;
 
       let tempo = '';
       let mensagem = '';
@@ -1568,44 +1389,36 @@
         mensagem = 'Sem intervenção, a venda vai arrastar-se.';
       }
 
+      // ---- TRAVOES (por ordem de gravidade, maximo 3) ----
       let travoes = [];
       if (A.documentos_que_tem && !A.documentos_que_tem.includes('Certificado energético')) {
-        travoes.push('Falta o certificado energético (obrigatório por lei para anunciar)');
-      }
-      if (A.acordo_venda === 'Ainda não há acordo entre todos') {
-        travoes.push('Não há acordo entre proprietários (a escritura precisa de todos)');
+        travoes.push('Falta o certificado energético → é obrigatório por lei para poder anunciar o imóvel.');
       }
       if (A.encargos === 'Penhora ou processo judicial') {
-        travoes.push('Penhora sobre o imóvel (tem de ser levantada antes da escritura)');
-      }
-      if (A.ocupacao === 'Está arrendado a inquilinos') {
-        travoes.push('Imóvel arrendado (reduz compradores e afeta o preço)');
-      }
-      if (A.origem_do_valor === 'É o valor de que preciso para os meus planos') {
-        travoes.push('Preço ancorado na necessidade (o mercado não paga o que precisa)');
-      }
-      if (A.origem_do_valor === 'Sinceramente, não faço ideia') {
-        travoes.push('Não sabe quanto vale (anunciar acima de mercado queima a casa)');
-      }
-      if (A.tempo_no_mercado === 'Mais de 6 meses') {
-        travoes.push('Demasiado tempo no mercado (anúncio velho = "tem problema")');
-      }
-      if (A.ja_no_mercado === 'Sim, com agência em exclusivo') {
-        travoes.push('Contrato de exclusividade ativo (só pode mudar no fim do contrato)');
+        travoes.push('Penhora sobre o imóvel → tem de ser levantada antes da escritura.');
       }
       if (A.encargos === 'Usufruto') {
-        travoes.push('Usufruto (o usufrutuário tem de consentir)');
+        travoes.push('Usufruto sobre o imóvel → o usufrutuário tem de consentir na venda.');
+      }
+      if (A.ocupacao === 'Está arrendado a inquilinos') {
+        travoes.push('Imóvel arrendado → reduz o número de compradores e afeta o preço.');
+      }
+      if (A.tempo_no_mercado === 'Mais de 6 meses') {
+        travoes.push('Demasiado tempo no mercado → um anúncio velho passa a mensagem de que o imóvel tem problema.');
+      }
+      if (A.ja_no_mercado === 'Sim, com agência em exclusivo') {
+        travoes.push('Contrato de exclusividade ativo → só pode mudar de estratégia no fim do contrato.');
+      }
+      if (A.prazo_venda === 'Estou só a explorar a ideia') {
+        travoes.push('A decisão de vender ainda não está tomada → sem uma data-alvo, o processo não arranca.');
       }
       if (doc < 70) {
-        travoes.push('Faltam ≥3 documentos (reunir tudo leva semanas, comece já)');
-      }
-      if (A.flexibilidade_preco === 'Nenhuma, é este valor' && (A.prazo_venda === 'O mais rápido possível' || A.prazo_venda === 'Até 3 meses')) {
-        travoes.push('Quer vender depressa mas sem ceder no preço (tem de escolher)');
+        travoes.push('Faltam-lhe vários documentos → reunir tudo leva semanas, comece já.');
       }
 
       return {
         score_documentacao: Math.round(doc),
-        score_preco: Math.round(preco),
+        score_urgencia: Math.round(urgencia),
         score_estado: Math.round(estado),
         score_global: Math.round(global),
         tempo_estimado: tempo,
@@ -1625,90 +1438,59 @@
 
     function enviarWebhook(tel, first, last, D, eventId) {
       const webhook_url = '';
-      if (!webhook_url) {
-        console.log('WEBHOOK PAYLOAD:', {
-          name: A.nome,
-          first_name: first,
-          last_name: last,
-          phone: tel,
-          email: A.email,
-          timestamp: new Date().toISOString(),
-          origem: 'simulador',
-          pagina_url: window.location.href,
-          event_id: eventId,
-          consentimento_rgpd: 'Sim',
-          imovel_tipo: A.tipo,
-          imovel_tipologia: A.tipologia || '',
-          imovel_area: A.imovel_area,
-          imovel_localizacao: A.imovel_localizacao,
-          imovel_ano: A.imovel_ano,
-          titularidade: A.titularidade,
-          acordo_venda: A.acordo_venda || '',
-          documentos_que_tem: A.documentos_que_tem.join(' | '),
-          documentos_em_falta: D.documentos_em_falta.join(' | '),
-          encargos: A.encargos,
-          valor_pretendido: A.valor_pretendido,
-          origem_do_valor: A.origem_do_valor,
-          capital_em_divida: A.capital_em_divida,
-          flexibilidade_preco: A.flexibilidade_preco,
-          motivo_venda: A.motivo_venda,
-          prazo_venda: A.prazo_venda,
-          ocupacao: A.ocupacao,
-          ja_no_mercado: A.ja_no_mercado,
-          tempo_no_mercado: A.tempo_no_mercado || '',
-          quer_avaliacao: A.quer_avaliacao,
-          score_documentacao: D.score_documentacao,
-          score_preco: D.score_preco,
-          score_estado: D.score_estado,
-          score_global: D.score_global,
-          tempo_estimado: D.tempo_estimado,
-          travoes: D.travoes.join(' | '),
-          raw: A
-        });
-        return;
-      }
 
       const payload = {
+        // chaves padrao que o GoHighLevel mapeia sozinho
         name: A.nome,
         first_name: first,
         last_name: last,
         phone: tel,
         email: A.email,
+
+        // metadados
         timestamp: new Date().toISOString(),
         origem: 'simulador',
         pagina_url: window.location.href,
         event_id: eventId,
         consentimento_rgpd: 'Sim',
+
+        // respostas com rotulos legiveis
         imovel_tipo: A.tipo,
         imovel_tipologia: A.tipologia || '',
-        imovel_area: A.imovel_area,
         imovel_localizacao: A.imovel_localizacao,
-        imovel_ano: A.imovel_ano,
-        titularidade: A.titularidade,
-        acordo_venda: A.acordo_venda || '',
         documentos_que_tem: A.documentos_que_tem.join(' | '),
         documentos_em_falta: D.documentos_em_falta.join(' | '),
         encargos: A.encargos,
-        valor_pretendido: A.valor_pretendido,
-        origem_do_valor: A.origem_do_valor,
-        capital_em_divida: A.capital_em_divida,
-        flexibilidade_preco: A.flexibilidade_preco,
         motivo_venda: A.motivo_venda,
         prazo_venda: A.prazo_venda,
         ocupacao: A.ocupacao,
         ja_no_mercado: A.ja_no_mercado,
         tempo_no_mercado: A.tempo_no_mercado || '',
         quer_avaliacao: A.quer_avaliacao,
+
+        // diagnostico
         score_documentacao: D.score_documentacao,
-        score_preco: D.score_preco,
+        score_urgencia: D.score_urgencia,
         score_estado: D.score_estado,
         score_global: D.score_global,
         tempo_estimado: D.tempo_estimado,
         travoes: D.travoes.join(' | '),
+
         raw: A
       };
 
-      navigator.sendBeacon(webhook_url, JSON.stringify(payload));
+      // modo demo: sem webhook configurado, apenas regista na consola
+      if (!webhook_url) {
+        console.log('WEBHOOK PAYLOAD:', payload);
+        return;
+      }
+
+      fetch(webhook_url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify(payload)
+      }).catch(err => console.error('Falha no envio do webhook:', err));
     }
 
     function finalizar() {
